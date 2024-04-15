@@ -5,6 +5,6 @@
     $database ='e-curriculum';
 
     $sambungan = mysqli_connect($host, $user,$password ,$database)
-    or die('Sambungan Gagal');
+    or die('ERROR 404 : disconnection with xampp databse server ');
     
 ?> 
