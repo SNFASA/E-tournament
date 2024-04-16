@@ -1,56 +1,56 @@
-# E-Tournament Webstie
+# E-Tournament Website
 
-Welcome to the E-Tournament Website! Dis here is a platform designed to facilitate electronic sports tournaments online. With the features provided, users can view the results of the matches, add athletes from 14 types of sports, and even allow judges to fill out participants' paperwork. Da admin (Setiausa) has full control over managing the website.
+Welcome to the E-Tournament Website! This is a platform designed to facilitate online esports tournaments. With the provided features, users can view match results, add athletes from 14 types of sports, and even allow judges to fill out participant waivers. The admin (Setiausa) has full control over the website management.
 
-## Main Features
+## Key Features
 
 1. **Viewing Match Results:**
-    - Users, including house sports teachers and athletes, can see the results of the matches in real-time and da previous match history.
+    - Users, including sports house teachers and athletes, can view real-time match results as well as previous match history.
 
 2. **Adding Athletes:**
-    - House sports teachers can add athletes from 14 types of sports available to the website's database.
+    - Sports house teachers can add athletes from the available 14 types of sports to the website database.
 
-3. **Filling Out Participants' Paperwork:**
-    - Judges have access to fill out participants' paperwork through this platform. Dis here makes administration and managing tournament participants easier.
+3. **Filling out Participant Waivers:**
+    - Judges have access to fill out participant waivers through this platform. This streamlines tournament administration and participant management.
 
-4. **Admin Functions (Setiausa):**
-    - Da admin has full access rights to manage all aspects of the website, including tournament settings, data management, and user access rights.
+4. **Admin Functionality (Setiausa):**
+    - The admin has full access rights to manage all aspects of the website, including tournament settings, data management, and user access rights.
 
-## How to Access and Use the Website
+## Accessing and Using the Website
 
 1. **Login:**
-    - Users must log in using the accounts they have registered. Each type of user has a login page.
-
+    - Users must log in using their registered accounts. Each type of user has their own login page.
+    
 2. **Navigation:**
-    - After logging in, users will be directed to the dashboard according to their roles. From there, they can use the navigation menu to access the website's features.
+    - After logging in, users will be directed to their respective dashboards. From there, they can use the navigation menu to access the website's features.
 
 3. **Adding Athletes:**
-    - House sports teachers can add new athletes by accessing da "Athlete Management" menu and filling out da provided form.
+    - Sports house teachers can add new athletes by accessing the "Athlete Management" menu and filling out the provided form.
 
-4. **Filling Out Participants' Paperwork:**
-    - Judges can access da "Participants' Paperwork Filling" page after logging in. They must fill out all da required details and save the information.
+4. **Filling out Participant Waivers:**
+    - Judges can access the "Participant Waiver Form" page after logging in. They must fill out all requested details and save the information.
 
-## How to Add Athletes
+## Procedure for Adding Athletes
 
-To add new athletes, follow these steps:
+To add a new athlete, follow these steps:
 
-1. Open da "Athlete Management" page.
-2. Click da "Add Athlete" button.
-3. Fill out the form with da required athlete information.
-4. Click "Save" to save da new athlete's data into the database.
+1. Open the "Athlete Management" page.
+2. Click the "Add Athlete" button.
+3. Fill out the form with the required athlete information.
+4. Click "Save" to store the new athlete's data in the database.
 
-## Procedure for Filling Out Participants' Paperwork
+## Procedure for Filling out Participant Waivers
 
-Judges must follow these procedures to fill out participants' paperwork:
+Judges should follow the following procedure to fill out participant waivers:
 
 1. Log in to the judge's account.
-2. Open da "Participants' Paperwork Filling" page.
-3. Fill out all da required columns with da appropriate information.
-4. Click "Submit" to save the participants' paperwork.
+2. Open the "Participant Waiver Form" page.
+3. Fill out all the required fields with the appropriate information.
+4. Click "Submit" to save the participant waiver.
 
-## Admin Functions (Setiausa)
+## Admin Functionality (Setiausa)
 
-As the admin (Setiausa), you have full access to da entire system. Dis includes user management, tournament settings, and data management. Make sure to use your access rights wisely.
+As the admin (Setiausa), you have full access to the entire system. This includes user management, tournament settings, and data management. Be sure to use your access rights wisely.
 
 ## System Requirements
 
@@ -60,13 +60,13 @@ As the admin (Setiausa), you have full access to da entire system. Dis includes 
 
 ## Support Contact
 
-If you experience technical issues or have questions about using the website, feel free to contact our support team at support@e-tournament.com.
+If you encounter technical issues or have questions about using the website, feel free to contact our support team at syednabil.0413@gmail.com
 
 ## Additional Notes
 
-- Check periodically for feature updates and other important announcements.
+- Check regularly for feature updates and other important announcements.
 - Be sure to keep your login information confidential and do not share it with others.
 
 ---
 
-Make sure to adjust the content of dis readme. md with da specific details and features of your E-tournament website. Hope dis helps!
+Please make sure to adjust the readme.md content according to the specific details and features of your E-tournament website. I hope this helps!
