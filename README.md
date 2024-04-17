@@ -68,5 +68,3 @@ If you encounter technical issues or have questions about using the website, fee
 - Be sure to keep your login information confidential and do not share it with others.
 
 ---
-
-Please make sure to adjust the readme.md content according to the specific details and features of your E-tournament website. I hope this helps!
