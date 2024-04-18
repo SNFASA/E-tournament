@@ -4,7 +4,7 @@
     $password = '';
     $database ='e-tournament';
 
-    $sambungan = mysqli_connect($host, $user,$password ,$database)
+    $connection = mysqli_connect($host, $user,$password ,$database)
     or die('ERROR 404 : disconnection with xampp databse server ');
     
 ?>
