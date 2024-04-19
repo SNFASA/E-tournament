@@ -7,6 +7,7 @@ session_start();
 
 // Bahgian ini untuk login pengguna //
 
+// Bahgian ini untuk login pengguna //
 if(isset($_POST['userid']) && isset($_POST['password'])){
     $userid = $_POST['userid'];
     $password = $_POST['password'];
@@ -20,7 +21,8 @@ if(isset($_POST['userid']) && isset($_POST['password'])){
         $_SESSION['username'] = $houseteacher['TeacherID'];
         $_SESSION['nama'] = $houseteacher['TeacherName'];
         $_SESSION['status'] = 'Teacher';
-        header('Location: home_teacher.php');
+        $houseID = $houseteacher['HouseID'];
+        header("Location: home_teacher$houseID.php"); 
         exit();
     }
 
@@ -33,7 +35,7 @@ if(isset($_POST['userid']) && isset($_POST['password'])){
         $_SESSION['username'] = $judge['JudgeID'];
         $_SESSION['nama'] = $judge['JudgeName'];
         $_SESSION['status'] = 'Judges';
-        header('Location: home_judges.php');
+        header('Location: home_judge.php');
         exit();
     }
 

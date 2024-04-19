@@ -1,6 +1,6 @@
 <title>E-Tournament</title>
-<link rel="stylesheet" href="menu.css">
-     <div class="hero">
+<link rel="stylesheet" href="login.css">
+    <div class="hero">
         <div class="titile"><h3>E-Tournament</h3></div>
          <div class="form-box">
             
@@ -24,13 +24,14 @@
                 <button type="submit" class="submit-btn">Signup</button>
             </form>
          </div>
-     </div>
+    </div>
 
     <style>
         ::placeholder {
         color: black;
         opacity: 1; /* Firefox */
         }
+        
     </style>
 
     <script>

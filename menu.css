@@ -1,4 +1,4 @@
-*{
+* {
     padding: 0;
     margin: 0;
     box-sizing: border-box;
@@ -8,7 +8,7 @@
     scroll-behavior: smooth;
 }
 
-:root{
+:root {
     --text-color : black;
     --bg-color : #C1E4F5;
     --main-color :#C1E4F5;
@@ -18,239 +18,175 @@
     --h1-font:4.5rem;
     --h2-font:2.9rem;
     --p-font:1rem;
-
 }
 
-  body{
-   color:  var(--text-color);
-   background: var(--bg-color);
-  }
+body {
+    color: var(--text-color);
+    background: var(--bg-color);
+}
 
-  div.menu{
+/* Menu styling */
+div.menu {
     width: 100%;
     height: 10%;
     padding: 0px;
     margin: 0px auto;
-    
-  
-  }
-  
-  h3.menu{
+}
+
+h3.menu {
     font-family: Verdana, Geneva, Tahoma, sans-serif;
     font-size: 14px;
     font-weight: bold;
     text-align: center;
     color: white;
-  
     width: 100px;
     padding: 10px;
     border: 3px solid white;
     margin: 10px auto;
-    background-color:  mediumaquamarine;
-  }
-  
-  h2.nama{
+    background-color: mediumaquamarine;
+}
+
+h2.nama {
     text-transform: uppercase;
     font-family: Verdana, Geneva, Tahoma, sans-serif;
     font-size: 14px;
     font-weight: bold;
     text-align: center;
     color: white;
-  
     width: 100px;
     padding: 10px;
     border: 3px solid white;
     border-radius: 15px;
     margin: 10px auto;
-    background-color:  mediumaquamarine;
-  }
-  
-  /*menu*/
-  
-  *{
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      text-decoration: none;
-  }
-  body{
-      font-family: sans-serif;
-      overflow: hidden;
-      user-select: none;
-      background-image: url(assets/bp.png);
-    background-repeat: no-repeat;
-    background-size: cover;
-  }
-  
-  nav .logo{
-      color: white;
-      font-size: 33px;
-      font-weight: bold;
-      line-height: 70px;
-      padding-left: 110px;
-  }
-  nav{
-      height: 70px;
-      background: #063247;
-      box-shadow: 0 3px 15px rgba(0,0,0,.4);
-  }
-  nav ul{
-      float: right;
-      margin-right: 30px;
-  }
-    nav ul li{
-      display: inline-block;
-  }
-  nav ul li a{
-      color: white;
-      display: block;
-      padding: 0 15px;
-      line-height: 70px;
-      font-size: 20px;
-      background: #063247;
-      transition: .5s;
-  }
-  nav ul li a:hover,
-  nav ul li a.active{
-      color: #23dbdb;
-  }
-  nav ul ul{
-      position: absolute;
-      top: 85px;
-      border-top: 3px solid #23dbdb;
-      opacity: 0;
-      visibility: hidden;
-  }
-  nav ul li:hover > ul{
-      top: 70px;
-      opacity: 1;
-      visibility: visible;
-      transition: .3s linear;
-  }
-  nav ul ul li{
-      width: 150px;
-      display: list-item;
-      position: relative;
-      border: 1px solid #042331;
-      border-top: none;
-  }
-  nav ul ul li a{
-      line-height: 50px;
-  }
-  nav ul ul ul{
-      border-top: none;
-  }
-  nav ul ul ul li{
-      position: relative;
-      top: -70px;
-      left: 150px;
-  }
-  nav ul ul li a i{
-      margin-left: 45px;
-  }
-  
-  /*login*/
-  
-  *{
-    margin: 0;
-    padding: 0 ;
-  }
+    background-color: mediumaquamarine;
+}
+nav .logo {
+    color: black;
+    font-size: 30 ;
+    font-weight: bold;
+    line-height: 70px;
+    padding-left: 20px;
+    text-align: center; /* Align center */
+    padding-bottom: 30px; /* Adjust as needed */
+}
+nav{
+    height: 70px;
+    background: #D9D9D9;
+    box-shadow: 0 3px 15px rgba(0,0,0,.4);
+}
+nav ul{
+    float: right;
+    margin-right: 30px;
+}
+  nav ul li{
+    display: inline-block;
+}
+nav ul li a{
+    color: black;
+    display: block;
+    padding: 0 15px;
+    line-height: 70px;
+    font-size: 20px;
+    background: #D9D9D9;
+    transition: .5s;
+}
+nav ul li a:hover{
+    color: navy;
+    background-color: white;
+}
+nav ul li a.active{
+    color: navy;
+   
+}
+nav ul ul{
+    position: absolute;
+    top: 85px;
+    border-top: 3px solid #23dbdb;
+    opacity: 0;
+    visibility: hidden;
+}
+nav ul li:hover > ul{
+    top: 70px;
+    opacity: 1;
+    visibility: visible;
+    transition: .3s linear;
+}
+nav ul ul li{
+    width: 150px;
+    display: list-item;
+    position: relative;
+    border-top: none;
+}
+nav ul ul li a{
+    line-height: 30px;
+}
+nav ul ul ul{
+    border-top: none;
+}
+nav ul ul ul li{
+    position: relative;
+    top: -70px;
+    left: 150px;
+}
+nav ul ul li a i{
+    margin-left: 45px;
+}
+.smks {
+    width: 90px;
+    margin-bottom: 10px;
+    margin-left: 20px;
+    display: inline-block; /* Make the image inline */
+    vertical-align: middle; /* Align vertically */
+}
+
 
   
-  .hero{
-    height: 100%;
-    width: 100%;
-    background-position: center;
-    background-size: cover;
-    position: absolute;
-  }
-  .titile {
-    margin-top: 50px;
+.one {
+    color: black;
+    font-size: 55px;
+    font-weight: bold;
+    line-height: 50px;
     text-align: center;
-  }
-  
-  .titile h3 {
-    font-size: 46px;
-    margin: 0;
-  }
-  
-  .form-box{
-    width: 380px;
-    height: 480px;
-    position: relative;
-    margin: 3% auto;
-    background-color: whitesmoke;
-    padding: 5px ;
-    overflow: hidden;
-    border-radius: 30px;
-  }
-  .button-box{
-    width: 220px;
-    margin: 35px auto;
-    position: relative;
-    box-shadow: 0 0 20px 9px #ff61241f;
-    border-radius: 30px;
-    color: black;
-  }
-  
-  .login-btn{
-    padding: 10px 30px ;
-    cursor: pointer;
-    background: transparent;
-    border: 0 ;
-    outline: none;
-    position: relative;
-    color: black;
-  }
-  
-  #btn {
-    top: 0;
-    left: 0;
-    position: absolute;
-    width: 110px;
-    height: 100%;
-    background: linear-gradient(to right, #ff105f , #ffad06);
-    border-radius: 30px;
-    transition: .5s;
-  
-  }
-  
-  .input-group{
-    top: 180px;
-    position: absolute;
-    width: 280px;
-    transition: .5s;
-  }
-  
-  .input-field{
-    width: 100%;
-    padding: 10px 0;
-    margin: 5px 0 ;
-    border-left: 0 ;
-    border-right:0 ;
-    border-top: 0 ;
-    border-bottom: 1px solid aqua;
-    outline: none;
-    background: transparent;
-  }
-  
-  .submit-btn{
-    width: 85%;
-    padding: 10px 30px ;
-    cursor: pointer;
+    padding-bottom: 30px;
+    grid-area: one;
+    margin-left: 70px;
+    padding-top: 200px;
+}
+
+.two {
+    width: auto; /* Adjust width to fit the image */
+    margin-top: 15px;
+    margin-left: 40px;
+    margin-right: auto;
     display: block;
-    margin: 30px auto;
-    background: linear-gradient(to right, #ff105f , #ffad06);
-    border:0 ;
-    outline: none;
-    border-radius: 30px;
-  }
-  
-  #login{
-    left: 50px;
-  }
-  
-  #Signup{
-    left: 450px;
-  }
-  
+    grid-area: two;
+    padding-top: 100px;
+}
+.two img {
+    width: 700px; /* Adjust the width as needed */
+    height:  400px; /* Maintain aspect ratio */
+    display: block;
+    margin: auto;
+}
+
+.container {  
+    display: grid; 
+    width: fit-content; /* Adjust width to fit the content */
+    gap: 0px 0px; 
+    padding: 30px 40px 30px 10px;
+    grid-template-areas: 
+        ". . ."
+        "one . two"
+        ". . ."; 
+}
+
+.footer {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    background-color:#D9D9D9; 
+    color: black; 
+    text-align: center;
+    padding: 9px 0; 
+}
