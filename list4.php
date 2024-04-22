@@ -73,12 +73,8 @@
             </table>
         </div>
     </div>
-    <center><a href="insert_student.php"><button class="addupdate" >ADD / UPDATE</button></a></center>
+    <center><a href="insert_student5.php"><button class="addupdate" >ADD / UPDATE</button></a></center>
     
 </div>
 </body>
-<footer class="footer">
-SAD UTHM PROJECT GROUP1, All Rights Reserved
-</footer>
-
 </html>

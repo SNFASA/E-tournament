@@ -1,6 +1,6 @@
 <?php
 include("connection.php");
-include('menu_teacher4.php');
+include('menu_secretaries.php');
 ?>
     <title>E-Tournament</title>
     <link rel="stylesheet" href="menu.css">

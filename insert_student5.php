@@ -10,7 +10,7 @@
 <body>
     <?php
         include("connection.php");
-        include('menu_teacher1.php');
+        include('menu_teacher4.php');
 
         // Periksa apakah kita sedang dalam mode update atau insert
         $action = isset($_GET['action']) ? $_GET['action'] : 'insert';
@@ -95,7 +95,4 @@
 </script>
 
 </body>
-<footer class="footer">
-SAD UTHM PROJECT GROUP1, All Rights Reserved
-</footer>
 </html>

@@ -16,7 +16,7 @@ $nama = $_SESSION['nama'];
                     <i class="fas fa-caret-down"></i>
                 </a>
                     <ul>
-                         <li><a href="soalan_insert2.php">Olahragawan</a></li>
+                         <li><a href="athletic3.php">Olahragawan</a></li>
                          <li><a href="list3.php">Peserta Rumah Sukan</a></li>
                     </ul>
             </li>

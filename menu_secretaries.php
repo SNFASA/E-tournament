@@ -8,7 +8,7 @@ $nama = $_SESSION['nama'];
 <div class="menu">
     <nav>
         <label class="smk"><img class="smks"src="assets/smks.png" alt=""></label>
-        <label class="logo">E-Tournament</label>
+        <label class="logo2">E-Tournament</label>
         <ul>
             <li><a href="home_secretaries.php">Home</a></li>
             <li>
@@ -16,8 +16,8 @@ $nama = $_SESSION['nama'];
                     <i class="fas fa-caret-down"></i>
                 </a>
                     <ul>
-                         <li><a href="soalan_insert2.php">Olahragawan</a></li>
-                         <li><a href="soalan_update2.php">Peserta Rumah Sukan</a></li>
+                         <li><a href="athletic_su.php">Olahragawan</a></li>
+                         <li><a href="lst_su.php">Peserta Rumah Sukan</a></li>
                     </ul>
             </li>
                 <li>
@@ -87,9 +87,5 @@ $nama = $_SESSION['nama'];
      
         </ul>
     </nav>
-</div>
-<div class="container">
-  <div class="one">SELAMAT DATANG <br>E-TOURNAMENT</br></div>
-  <div class="two"><img src="assets/home.png" alt=""></div>
 </div>
 

@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Apr 17, 2024 at 04:53 PM
+-- Generation Time: Apr 22, 2024 at 03:05 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.0.30
 
@@ -32,6 +32,22 @@ CREATE TABLE `class` (
   `Classname` varchar(10) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `class`
+--
+
+INSERT INTO `class` (`ClassID`, `Classname`) VALUES
+('1', '5KAA'),
+('10', '5ZUHAL'),
+('2', '5JUPITER'),
+('3', '5KEJORA'),
+('4', '5MUSYTARI'),
+('5', '5NEPTUNE'),
+('6', '5ORION'),
+('7', '5PLUTO'),
+('8', '5RIJEL'),
+('9', '5UTARID');
+
 -- --------------------------------------------------------
 
 --
@@ -41,10 +57,18 @@ CREATE TABLE `class` (
 CREATE TABLE `houses` (
   `HouseID` varchar(10) NOT NULL,
   `HouseName` varchar(50) DEFAULT NULL,
-  `SportCategory` varchar(50) DEFAULT NULL,
-  `Members` varchar(20) DEFAULT NULL,
   `TotalPoints` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `houses`
+--
+
+INSERT INTO `houses` (`HouseID`, `HouseName`, `TotalPoints`) VALUES
+('1', 'Nilam', 10),
+('2', 'Topez ', 10),
+('3', 'Delima', 10),
+('4', 'zamrud', 10);
 
 -- --------------------------------------------------------
 
@@ -59,6 +83,16 @@ CREATE TABLE `houseteachers` (
   `HouseID` varchar(10) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `houseteachers`
+--
+
+INSERT INTO `houseteachers` (`TeacherID`, `TeacherName`, `Password`, `HouseID`) VALUES
+('G001', 'ALI', '1000', '1'),
+('G002', 'amil', '4000', '2'),
+('G003', 'haziq', '5000', '3'),
+('G004', 'ECAH', '6000', '4');
+
 -- --------------------------------------------------------
 
 --
@@ -71,6 +105,13 @@ CREATE TABLE `judges` (
   `Password` varchar(12) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `judges`
+--
+
+INSERT INTO `judges` (`JudgeID`, `JudgeName`, `Password`) VALUES
+('J01', 'abu', '2000');
+
 -- --------------------------------------------------------
 
 --
@@ -79,12 +120,7 @@ CREATE TABLE `judges` (
 
 CREATE TABLE `matches` (
   `MatchID` int(11) NOT NULL,
-  `MatchName` varchar(100) DEFAULT NULL,
-  `SportCategory` varchar(50) DEFAULT NULL,
-  `JudgeID` varchar(4) DEFAULT NULL,
-  `Score` int(11) DEFAULT NULL,
-  `Distance` varchar(50) DEFAULT NULL,
-  `Time` varchar(50) DEFAULT NULL
+  `MatchName` varchar(100) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
@@ -96,7 +132,12 @@ CREATE TABLE `matches` (
 CREATE TABLE `presence` (
   `PresenceID` int(11) NOT NULL,
   `SportNumber` varchar(6) DEFAULT NULL,
-  `MatchID` int(11) DEFAULT NULL
+  `MatchID` int(11) DEFAULT NULL,
+  `JudgeID` varchar(4) NOT NULL,
+  `Score` int(11) NOT NULL,
+  `Distance` varchar(50) NOT NULL,
+  `Time` varchar(50) NOT NULL,
+  `Category` varchar(10) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
@@ -111,6 +152,13 @@ CREATE TABLE `secretaries` (
   `Password` varchar(100) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `secretaries`
+--
+
+INSERT INTO `secretaries` (`SecretaryID`, `SecretaryName`, `Password`) VALUES
+('SU1', 'JAMAL', '3000');
+
 -- --------------------------------------------------------
 
 --
@@ -121,8 +169,28 @@ CREATE TABLE `students` (
   `SportNumber` varchar(6) NOT NULL,
   `Name` varchar(100) DEFAULT NULL,
   `ClassID` varchar(10) DEFAULT NULL,
-  `HouseID` varchar(10) DEFAULT NULL
+  `HouseID` varchar(10) DEFAULT NULL,
+  `Members` varchar(20) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `students`
+--
+
+INSERT INTO `students` (`SportNumber`, `Name`, `ClassID`, `HouseID`, `Members`) VALUES
+('D001', 'NAFIZ', '7', '3', 'MEMBER'),
+('D002', 'ajim', '5', '3', 'athletic'),
+('N001', 'SYED', '3', '1', 'Members'),
+('N002', 'AFIFI', '5', '1', 'athletic'),
+('N005', 'sofia', '5', '1', 'Members'),
+('N008', 'ALIA', '6', '1', 'athletic'),
+('N009', 'MEAYYY', '3', '1', 'athletic'),
+('T001', 'AIMAN HAZIQ', '3', '2', 'MEMBER'),
+('T002', 'ZAF', '7', '2', 'athletic'),
+('T003', 'aimi', '4', '2', 'Members'),
+('Z001', 'ain', '5', '4', 'MEMBER'),
+('Z002', 'naf', '3', '4', 'MEMBER'),
+('Z003', 'JARJIT', '5', '4', 'athletic');
 
 --
 -- Indexes for dumped tables
@@ -157,8 +225,7 @@ ALTER TABLE `judges`
 -- Indexes for table `matches`
 --
 ALTER TABLE `matches`
-  ADD PRIMARY KEY (`MatchID`),
-  ADD KEY `JudgeID` (`JudgeID`);
+  ADD PRIMARY KEY (`MatchID`);
 
 --
 -- Indexes for table `presence`
@@ -166,6 +233,7 @@ ALTER TABLE `matches`
 ALTER TABLE `presence`
   ADD PRIMARY KEY (`PresenceID`),
   ADD KEY `SportNumber` (`SportNumber`,`MatchID`),
+  ADD KEY `JudgeID` (`JudgeID`),
   ADD KEY `MatchID` (`MatchID`);
 
 --
@@ -190,36 +258,31 @@ ALTER TABLE `students`
 -- AUTO_INCREMENT for table `matches`
 --
 ALTER TABLE `matches`
-  MODIFY `MatchID` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `MatchID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `presence`
 --
 ALTER TABLE `presence`
-  MODIFY `PresenceID` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `PresenceID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- Constraints for dumped tables
 --
 
 --
--- Constraints for table `houses`
+-- Constraints for table `houseteachers`
 --
-ALTER TABLE `houses`
-  ADD CONSTRAINT `houses_ibfk_1` FOREIGN KEY (`HouseID`) REFERENCES `houseteachers` (`HouseID`);
-
---
--- Constraints for table `matches`
---
-ALTER TABLE `matches`
-  ADD CONSTRAINT `matches_ibfk_1` FOREIGN KEY (`JudgeID`) REFERENCES `judges` (`JudgeID`);
+ALTER TABLE `houseteachers`
+  ADD CONSTRAINT `houseteachers_ibfk_1` FOREIGN KEY (`HouseID`) REFERENCES `houses` (`HouseID`);
 
 --
 -- Constraints for table `presence`
 --
 ALTER TABLE `presence`
   ADD CONSTRAINT `presence_ibfk_1` FOREIGN KEY (`SportNumber`) REFERENCES `students` (`SportNumber`),
-  ADD CONSTRAINT `presence_ibfk_2` FOREIGN KEY (`MatchID`) REFERENCES `matches` (`MatchID`);
+  ADD CONSTRAINT `presence_ibfk_2` FOREIGN KEY (`MatchID`) REFERENCES `matches` (`MatchID`),
+  ADD CONSTRAINT `presence_ibfk_3` FOREIGN KEY (`JudgeID`) REFERENCES `judges` (`JudgeID`);
 
 --
 -- Constraints for table `students`
