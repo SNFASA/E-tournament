@@ -27,6 +27,12 @@ body {
     display: flex;
     flex-direction: column;
     position: relative;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 /* Menu styling */
@@ -70,17 +76,17 @@ nav .logo {
     font-weight: bold;
     line-height: 70px;
     padding-left: 20px;
-    text-align: center; /* Align center */
-    padding-bottom: 30px; /* Adjust as needed */
+    text-align: center; 
+    padding-bottom: 30px; 
 }
 nav .logo2 {
     color: black;
-    font-size: 30px ;
+    font-size: 28px ;
     font-weight: bold;
     line-height: 70px;
     padding-left: 20px;
-    text-align: center; /* Align center */
-    padding-bottom: 30px; /* Adjust as needed */
+    text-align: center; 
+    padding-bottom: 30px; 
 }
 nav{
     height: 70px;
@@ -148,8 +154,8 @@ nav ul ul li a i{
     width: 90px;
     margin-bottom: 10px;
     margin-left: 20px;
-    display: inline-block; /* Make the image inline */
-    vertical-align: middle; /* Align vertically */
+    display: inline-block; 
+    vertical-align: middle; 
 }
 
 
@@ -167,7 +173,7 @@ nav ul ul li a i{
 }
 
 .two {
-    width: auto; /* Adjust width to fit the image */
+    width: auto; 
     margin-top: 15px;
     margin-left: 40px;
     margin-right: auto;
@@ -176,15 +182,15 @@ nav ul ul li a i{
     padding-top: 100px;
 }
 .two img {
-    width: 700px; /* Adjust the width as needed */
-    height:  400px; /* Maintain aspect ratio */
+    width: 700px; 
+    height:  400px; 
     display: block;
     margin: auto;
 }
 
 .container {  
     display: grid; 
-    width: fit-content; /* Adjust width to fit the content */
+    width: fit-content; 
     gap: 0px 0px; 
     padding: 30px 40px 30px 10px;
     grid-template-areas: 
@@ -202,6 +208,51 @@ nav ul ul li a i{
     color: black; 
     text-align: center;
     padding: 15px 0;
-    margin-top: auto;/* Adjust this value as needed to create the desired gap */
+    margin-top: auto;
 }
 
+/*.accordion */
+.accordion {
+    display: flex;
+    flex-direction: column; 
+    max-width: 600px;
+    width: 100%;
+    
+}
+.accordion-item {
+    border: 1px solid #ccc;
+    border-top: none; 
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 10px;
+    margin-bottom: 10px ;
+}
+.accordion-header {
+    background-color: #f1f1f1;
+    padding: 10px 15px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}
+.accordion-header:hover {
+    background-color: #e0e0e0;
+}
+.accordion-content {
+    padding: 10px 15px;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+    display: none;
+    background-color: white;
+}
+.accordion-item.active .accordion-content {
+    display: block;
+}
+.accordion-toggle-icon {
+    transition: transform 0.3s ease;
+}
+.accordion-item.active .accordion-toggle-icon {
+    transform: rotate(180deg);
+}
