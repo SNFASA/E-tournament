@@ -73,11 +73,6 @@
             </table>
         </div>
     </div>
-    <center>
-        <a href="insert_student4.php"><button class="addupdate" >UPDATE</button></a>
-        <a href="matches.php"><button>PENYERTAAN</button></a>
-
-    </center>
     
 </div>
 </body>

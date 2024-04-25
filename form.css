@@ -76,3 +76,57 @@ div.kandungan{
     padding-top: 30px;
    
 }
+
+/*popup form*/
+.popup-form {
+    display: none;
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    z-index: 1;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    justify-content: center;
+    text-align: center;
+}
+
+.popup-form h3 {
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.popup-form .form-container {
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-weight: bold;
+    font-size: 10px;
+    text-align: center;
+    color: #1B262C;
+    padding: 20px;
+    border-radius: 0px 0px 10px 10px;
+    margin: 0px auto;
+    background-color:whitesmoke;
+}
+
+.popup-form input[type="text"],
+.popup-form input[type="password"],
+.popup-form select {
+    width: 200px;
+    padding: 5px;
+    margin: 5px;
+    justify-content: center;
+}
+
+.popup-form table {
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-family: 12px;
+}
+
+.popup-form .btn.cancel {
+    float: right;
+    cursor: pointer;
+}

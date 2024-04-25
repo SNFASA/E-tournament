@@ -27,12 +27,6 @@ body {
     display: flex;
     flex-direction: column;
     position: relative;
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
 }
 
 /* Menu styling */
@@ -255,4 +249,25 @@ nav ul ul li a i{
 }
 .accordion-item.active .accordion-toggle-icon {
     transform: rotate(180deg);
+}
+h1{
+    text-align: center;
+    padding-top: 20px;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+.data-container {
+    background-color: white;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.button-container {
+    display: flex;
+}
+.button-container button {
+    margin-left: 10px;
 }

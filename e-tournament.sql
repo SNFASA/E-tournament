@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Apr 22, 2024 at 03:05 PM
+-- Generation Time: Apr 23, 2024 at 02:25 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.0.30
 
@@ -110,7 +110,17 @@ CREATE TABLE `judges` (
 --
 
 INSERT INTO `judges` (`JudgeID`, `JudgeName`, `Password`) VALUES
-('J01', 'abu', '2000');
+('J01', 'abu', '2000'),
+('J02', 'ALI', '1234'),
+('J03', 'BAKAR', '1234'),
+('J04', 'ALI', '1234'),
+('J05', 'ABU', '1234'),
+('J06', 'ABI', '1234'),
+('J07', 'ZARUL', '1234'),
+('J08', 'AMIR', '1234'),
+('J09', 'AKMAL', '1234'),
+('J10', 'MIFZAL', '1234'),
+('J11', 'FAHMI', '1234');
 
 -- --------------------------------------------------------
 
@@ -122,6 +132,23 @@ CREATE TABLE `matches` (
   `MatchID` int(11) NOT NULL,
   `MatchName` varchar(100) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `matches`
+--
+
+INSERT INTO `matches` (`MatchID`, `MatchName`) VALUES
+(1, '100m'),
+(2, '200m'),
+(3, '400m'),
+(4, '800m'),
+(5, 'Lompat Tinggi'),
+(6, 'Lompat Jauh'),
+(7, 'Jompat kijang'),
+(8, 'Lempar Cakera'),
+(9, 'Lontar Peluru'),
+(10, 'Rejam Lembing'),
+(11, 'Tarik Tali');
 
 -- --------------------------------------------------------
 
@@ -139,6 +166,15 @@ CREATE TABLE `presence` (
   `Time` varchar(50) NOT NULL,
   `Category` varchar(10) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `presence`
+--
+
+INSERT INTO `presence` (`PresenceID`, `SportNumber`, `MatchID`, `JudgeID`, `Score`, `Distance`, `Time`, `Category`) VALUES
+(66278, 'N002', 1, 'J01', 0, '', '', 'L18'),
+(66278828, 'N008', 8, 'J02', 0, '', '', 'P18'),
+(2147483647, 'N009', 2, 'J04', 0, '', '', 'L18');
 
 -- --------------------------------------------------------
 
@@ -180,17 +216,23 @@ CREATE TABLE `students` (
 INSERT INTO `students` (`SportNumber`, `Name`, `ClassID`, `HouseID`, `Members`) VALUES
 ('D001', 'NAFIZ', '7', '3', 'MEMBER'),
 ('D002', 'ajim', '5', '3', 'athletic'),
+('D003', 'cik', '3', '3', 'athletic'),
+('D005', 'faiz', '2', '3', 'Members'),
 ('N001', 'SYED', '3', '1', 'Members'),
 ('N002', 'AFIFI', '5', '1', 'athletic'),
 ('N005', 'sofia', '5', '1', 'Members'),
 ('N008', 'ALIA', '6', '1', 'athletic'),
 ('N009', 'MEAYYY', '3', '1', 'athletic'),
+('N010', 'mail', '1', '1', 'Members'),
+('N011', 'AZIMAN', '2', '1', 'Members'),
 ('T001', 'AIMAN HAZIQ', '3', '2', 'MEMBER'),
 ('T002', 'ZAF', '7', '2', 'athletic'),
 ('T003', 'aimi', '4', '2', 'Members'),
+('T005', 'mali', '3', '2', 'athletic'),
 ('Z001', 'ain', '5', '4', 'MEMBER'),
 ('Z002', 'naf', '3', '4', 'MEMBER'),
-('Z003', 'JARJIT', '5', '4', 'athletic');
+('Z003', 'JARJIT', '5', '4', 'athletic'),
+('Z008', 'nana', '4', '4', 'Members');
 
 --
 -- Indexes for dumped tables
@@ -258,13 +300,13 @@ ALTER TABLE `students`
 -- AUTO_INCREMENT for table `matches`
 --
 ALTER TABLE `matches`
-  MODIFY `MatchID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `MatchID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
 -- AUTO_INCREMENT for table `presence`
 --
 ALTER TABLE `presence`
-  MODIFY `PresenceID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `PresenceID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2147483648;
 
 --
 -- Constraints for dumped tables

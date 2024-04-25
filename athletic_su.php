@@ -68,10 +68,6 @@ include 'menu_secretaries.php';
         </table>
     </div>
 </div>
-<center>
-    <a href="insert_student.php"><button class="addupdate" >UPDATE</button></a>
-    <a href="matches.php"><button>PENYERTAAN</button></a>
-</center>
 <footer class="footer">
     SAD UTHM PROJECT GROUP1, All Rights Reserved
 </footer>
