@@ -15,11 +15,11 @@
                  <input  style=" color: black;"type="password" class="input-field" name="password" placeholder="password"  required>
                  <button type="submit" class="submit-btn">Log in</button>
              </form>
-                <!--Menyediakan form untuk daftar masuk pelajar-->
+                <!--Menyediakan form untuk daftar masuk -->
              <form id="Signup"  class="input-group" action="signup.php" method=post>
                 <input style=" color: black;" type="text" class="input-field" name="TeacherID" placeholder="TeacherID" required>
                 <input  style=" color: black;" type="text" class="input-field"  name="TeacherName" placeholder="TeacherName" required>
-                <input style=" color: black;" type="text" class="input-field" name="HouseId" placeholder="HouseID" required>
+                <input style="color: black;" type="text" class="input-field" name="HouseID" placeholder="HouseID" required>
                 <input  style=" color: black;"type="password" class="input-field" name="Password" placeholder="Password" required>
                 <button type="submit" class="submit-btn">Signup</button>
             </form>

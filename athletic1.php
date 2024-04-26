@@ -14,7 +14,7 @@
          include 'connection.php';
          include 'menu_teacher1.php';
     ?>
-    <h1>SENARAI OLAHRAGAWAN RUMAH SUKAN NILAM</h1>
+    <h1>SENARAI OLAHRAGAWAN RUMAH SUKAN </h1>
     <div class="parent">
         <div class="div1"><h3>NILAM</h3></div>
         <div class="div2"><?php

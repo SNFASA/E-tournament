@@ -1,20 +1,37 @@
 <?php
     include('connection.php');
-    //Bahgian ini untuk daftar masuk pengguna  //
 
-    $TeacherID =$_POST["TeacherID"];
-    $TeacherName =$_POST["TeacherName"];
-    $HouseID =$_POST["HouseID"];
-    $Password =$_POST["Password"];
-    $sql = "insert into houseteachers values('$TeacherID','$TeacherName','$HouseID','$Password')";
-    $result = mysqli_query($connection , $sql);
-    if ($result)
-        //Bahagian untuk pop-up signup//
-        echo  "<script>alert('Berjaya signup')</script>";
-    else
-       echo "<script>alert('Tidak berjaya signup')</script>";
+    // Periksa apakah semua input tersedia
+    if(isset($_POST["TeacherID"], $_POST["TeacherName"], $_POST["HouseID"], $_POST["Password"])) {
+        // Ambil nilai dari form
+        $TeacherID = $_POST["TeacherID"];
+        $TeacherName = $_POST["TeacherName"];
+        $HouseID = $_POST["HouseID"];
+        $Password = $_POST["Password"];
+
+        // Periksa apakah nilai HouseID adalah angka
+        if(is_numeric($HouseID)) {
+            // Lakukan query SQL untuk menyisipkan data
+            $sql = "INSERT INTO houseteachers (TeacherID, TeacherName, HouseID, Password) VALUES ('$TeacherID', '$TeacherName', '$HouseID', '$Password')";
+            $result = mysqli_query($connection, $sql);
+            
+            // Periksa apakah query berhasil dijalankan
+            if ($result) {
+                // Jika berhasil, tampilkan pesan sukses
+                echo "<script>alert('Berjaya signup')</script>";
+            } else {
+                // Jika gagal, tampilkan pesan error
+                echo "Error: " . $sql . "<br>" . mysqli_error($connection);
+            }
+        } else {
+            // Jika HouseID bukan angka, tampilkan pesan error
+            echo "HouseID harus berupa angka.";
+        }
+    } else {
+        // Jika tidak semua input tersedia, tampilkan pesan error
+        echo "Semua input harus diisi.";
+    }
     
+    // Redirect kembali ke halaman awal setelah proses selesai
     echo "<script>window.location='index.php'</script>";
-  
-
 ?>

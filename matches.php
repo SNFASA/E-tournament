@@ -294,7 +294,7 @@
                 <!-- Add more input fields as needed -->
                 <button type="submit">Update</button>
             </form>
-            <button type="button" class="btn cancel" onclick="closeUpdateForm()">Cancel</button>
+             <button type="button" class="btn cancel" onclick="closeUpdateForm()">Cancel</button>
         </div>
     </div>
 <script>

@@ -2,12 +2,11 @@
 // Sambung ke pangkalan data
 include 'connection.php';
 
-// Ambil nilai dari formulir
 $SportNumber = $_POST['SportNumber'];
 $MatchID = $_POST['MatchID'];
 $Category = $_POST['Category'];
 
-// Auto-generate PresenceID menggunakan uniqid()
+// Auto-generate 
 $PresenceID = uniqid();
 
 // Auto isi JudgeID
@@ -26,7 +25,5 @@ if ($result) {
 } else {
     echo "Error: " . $sql . "<br>" . mysqli_error($connection);
 }
-
-// Tutup koneksi
 mysqli_close($connection);
 ?>
