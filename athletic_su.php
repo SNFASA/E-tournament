@@ -57,7 +57,7 @@ include 'menu_secretaries.php';
 
                         echo "<td>" . $className . "</td>"; // Display Class Name
                         echo "<td>" . $row["Members"] . "</td>";
-                        echo "<td><a href='delete_student1.php?id=" . $row['SportNumber'] . "'>Delete</a></td>"; 
+                        echo "<td><a href='delete_student.php?id=" . $row['SportNumber'] . "'>Delete</a></td>"; 
                         echo "</tr>";
                     }
                 } else {
