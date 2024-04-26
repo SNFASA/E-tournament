@@ -293,8 +293,8 @@
                 </select>
                 <!-- Add more input fields as needed -->
                 <button type="submit">Update</button>
-                <button type="button" class="btn cancel" onclick="closeUpdateForm()">Cancel</button>
             </form>
+            <button type="button" class="btn cancel" onclick="closeUpdateForm()">Cancel</button>
         </div>
     </div>
 <script>

@@ -4,15 +4,12 @@ include 'connection.php';
 // Check if presence ID is provided in the URL
 if(isset($_GET['id'])) {
     // Dapatkan PresenceID yang perlu dihapus dari URL
-    $presence_id = $_GET['id'];
+    $presence = $_GET['id'];
 
-    // Validate presence ID to ensure it's a non-empty integer
-    if(!empty($presence_id) && is_numeric($presence_id)) {
-        // Sanitize the input
-        $presence_id = mysqli_real_escape_string($connection, $presence_id);
-
+    // Validate presence ID to ensure it's a non-empty string
+    if(!empty($presence)) {
         // Hapus rekod dari pangkalan data
-        $sql = "DELETE FROM presence WHERE PresenceID = '$presence_id'";
+        $sql = "DELETE FROM presence WHERE PresenceID = '$presence'";
         $result = mysqli_query($connection, $sql);
 
         if($result) {
@@ -21,14 +18,14 @@ if(isset($_GET['id'])) {
             exit();
         } else {
             // Handle errors if deletion fails
-            echo "Ralat : $sql<br>".mysqli_error($connection);
+            echo "Ralat : " . mysqli_error($connection);
         }
     } else {
         // Handle case where presence ID is not valid
-        echo "Invalid presence ID.";
+        echo "Presence ID tidak valid.";
     }
 } else {
     // Handle case where presence ID is not provided
-    echo "Presence ID not provided.";
+    echo "Presence ID tidak diberikan.";
 }
 ?>

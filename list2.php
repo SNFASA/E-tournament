@@ -117,7 +117,7 @@
 
                     echo "<td>" . $className . "</td>"; // Display Class Name
                     echo "<td>" . $row["Members"] . "</td>";
-                    echo "<td><a href='delete_student1.php?id=" . $row['SportNumber'] . "'>Delete</a></td>"; 
+                    echo "<td><a href='delete_student2.php?id=" . $row['SportNumber'] . "'>Delete</a></td>"; 
                     echo "</tr>";
                 }
             } else {
