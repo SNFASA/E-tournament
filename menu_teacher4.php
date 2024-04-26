@@ -25,19 +25,19 @@ $nama = $_SESSION['nama'];
                     <i class="fas fa-caret-down"></i>
                     </a>
                     <ul>
-                         <li><a href="guru_insert2.php">100m</a></li>
-                         <li><a href="guru_update2.php">200m</a></li>
-                         <li><a href="guru_delete2.php">400m</a></li>
-                         <li><a href="guru_jawapan2.php">800m</a></li>
-                         <li><a href="guru_senarai.php">Lontar peluru</a></li>
+                         <li><a href="ST_100M_4.php">100m</a></li>
+                         <li><a href="ST_200M_4.php">200m</a></li>
+                         <li><a href="ST_400M_4.php">400m</a></li>
+                         <li><a href="ST_800M_4.php">800m</a></li>
+                         <li><a href="ST_lontorpeluru_4.php">Lontar peluru</a></li>
                          <li><a  href="#">Lain<i class="fas fa-caret-right"></i>
                          </a>
                          <ul>
-                             <li><a href="kelas_insert2.php">Lempar cakera</a></li>
-                             <li><a href="kelas_update2.php">Rejam lembing</a></li>
-                             <li><a href="kelas_delete2.php">Lompat jauh</a></li>
-                             <li><a href="kelas_senarai.php">Lompat tinggi</a></li>
-                             <li><a href="kelas_senarai.php">Lompat kijang</a></li>
+                             <li><a href="ST_lemparcakera_4.php">Lempar cakera</a></li>
+                             <li><a href="ST_rejamlembing_4.php">Rejam lembing</a></li>
+                             <li><a href="ST_lompatjauh_4.php">Lompat jauh</a></li>
+                             <li><a href="ST_lompattinggi_4.php">Lompat tinggi</a></li>
+                             <li><a href="ST_lompatkijang_4.php">Lompat kijang</a></li>
                          </ul>
                     </ul>
                 </li>
