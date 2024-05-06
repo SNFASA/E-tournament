@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Apr 23, 2024 at 02:25 PM
+-- Generation Time: Apr 28, 2024 at 01:35 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.0.30
 
@@ -91,7 +91,8 @@ INSERT INTO `houseteachers` (`TeacherID`, `TeacherName`, `Password`, `HouseID`) 
 ('G001', 'ALI', '1000', '1'),
 ('G002', 'amil', '4000', '2'),
 ('G003', 'haziq', '5000', '3'),
-('G004', 'ECAH', '6000', '4');
+('G004', 'ECAH', '6000', '4'),
+('G005', 'WAK SIDIK', '700', '3');
 
 -- --------------------------------------------------------
 
@@ -157,7 +158,7 @@ INSERT INTO `matches` (`MatchID`, `MatchName`) VALUES
 --
 
 CREATE TABLE `presence` (
-  `PresenceID` int(11) NOT NULL,
+  `PresenceID` varchar(36) NOT NULL,
   `SportNumber` varchar(6) DEFAULT NULL,
   `MatchID` int(11) DEFAULT NULL,
   `JudgeID` varchar(4) NOT NULL,
@@ -172,9 +173,12 @@ CREATE TABLE `presence` (
 --
 
 INSERT INTO `presence` (`PresenceID`, `SportNumber`, `MatchID`, `JudgeID`, `Score`, `Distance`, `Time`, `Category`) VALUES
-(66278, 'N002', 1, 'J01', 0, '', '', 'L18'),
-(66278828, 'N008', 8, 'J02', 0, '', '', 'P18'),
-(2147483647, 'N009', 2, 'J04', 0, '', '', 'L18');
+('662b801921638', 'N002', 1, 'J07', 0, '', '', 'L15'),
+('662b80207d410', 'N003', 1, 'J08', 0, '', '', 'L18'),
+('662b80300a4a8', 'N008', 1, 'J08', 0, '', '', 'P18'),
+('662b8037e8978', 'N009', 1, 'J01', 0, '', '', 'P15'),
+('662b806b44391', 'N004', 1, 'J11', 0, '', '', 'L18'),
+('662b83119add9', 'N001', 1, 'J04', 0, '', '', 'L15');
 
 -- --------------------------------------------------------
 
@@ -218,20 +222,22 @@ INSERT INTO `students` (`SportNumber`, `Name`, `ClassID`, `HouseID`, `Members`) 
 ('D002', 'ajim', '5', '3', 'athletic'),
 ('D003', 'cik', '3', '3', 'athletic'),
 ('D005', 'faiz', '2', '3', 'Members'),
-('N001', 'SYED', '3', '1', 'Members'),
-('N002', 'AFIFI', '5', '1', 'athletic'),
-('N005', 'sofia', '5', '1', 'Members'),
-('N008', 'ALIA', '6', '1', 'athletic'),
-('N009', 'MEAYYY', '3', '1', 'athletic'),
-('N010', 'mail', '1', '1', 'Members'),
-('N011', 'AZIMAN', '2', '1', 'Members'),
-('T001', 'AIMAN HAZIQ', '3', '2', 'MEMBER'),
+('N001', 'SYED NABIL AFIFI', '3', '1', 'athletic'),
+('N002', 'SYED NAZMI AFIFI', '5', '1', 'athletic'),
+('N003', 'NAZIM FARHAN', '2', '1', 'athletic'),
+('N004', 'NAFIZ FARHAN', '2', '1', 'athletic'),
+('N005', 'MAEYY', '6', '1', 'Members'),
+('N006', 'ALIA', '6', '1', 'Members'),
+('N007', 'NANA', '5', '1', 'Members'),
+('N008', 'AIMI NAJIHA', '4', '1', 'athletic'),
+('N009', 'NAFISA', '3', '1', 'athletic'),
 ('T002', 'ZAF', '7', '2', 'athletic'),
 ('T003', 'aimi', '4', '2', 'Members'),
 ('T005', 'mali', '3', '2', 'athletic'),
 ('Z001', 'ain', '5', '4', 'MEMBER'),
 ('Z002', 'naf', '3', '4', 'MEMBER'),
 ('Z003', 'JARJIT', '5', '4', 'athletic'),
+('Z004', 'MEI SIN', '3', '4', 'athletic'),
 ('Z008', 'nana', '4', '4', 'Members');
 
 --
@@ -301,12 +307,6 @@ ALTER TABLE `students`
 --
 ALTER TABLE `matches`
   MODIFY `MatchID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
-
---
--- AUTO_INCREMENT for table `presence`
---
-ALTER TABLE `presence`
-  MODIFY `PresenceID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2147483648;
 
 --
 -- Constraints for dumped tables
