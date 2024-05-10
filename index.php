@@ -1,4 +1,5 @@
 <title>E-Tournament</title>
+<link rel="shortcut icon" type="icon/image/png" href="assets/smks.png">
 <link rel="stylesheet" href="login.css">
     <div class="hero">
         <div class="titile"><h3>E-Tournament</h3></div>
