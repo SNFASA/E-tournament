@@ -14,7 +14,7 @@ $result_select_scores = $connection->query($sql_select_scores);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>E-Tournament</title>
     <link rel="stylesheet" href="test.css">
     <link rel="stylesheet" href="form.css">
     <link rel="stylesheet" href="button.css">
