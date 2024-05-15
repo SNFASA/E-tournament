@@ -74,3 +74,13 @@ h1{
     padding-top: 20px;
     font-family: Verdana, Geneva, Tahoma, sans-serif;
 }
+.presence{
+    display: flex;
+    grid-template-rows: auto auto 1fr; 
+    gap: 10px; 
+    padding: 15px;
+    color: black;
+    text-align: center;
+    justify-content: center;
+    padding-bottom: 50px ;
+}

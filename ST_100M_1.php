@@ -114,6 +114,7 @@
             </table>
             <button type="submit">Submit</button>
         </form>
+    </div>
     <center>
         <H1>ACARA LARI 100M</H1>
         <div class="accordion">
