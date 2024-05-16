@@ -19,7 +19,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         // Execute the query
         if ($connection->query($sql_update_score) === TRUE) {
             // If the update is successful, display a success message and navigate back
-            echo "<script>alert('Berjaya Tambah'); window.history.back();</script>";
+            header("Location: time.php");
+            exit();
         } else {
             // If there's an error, display the error message
             echo "Error: " . $sql_update_score . "<br>" . $connection->error;

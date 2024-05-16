@@ -20,7 +20,7 @@ $result_select_scores = $connection->query($sql_select_scores);
     <link rel="stylesheet" href="button.css">
 </head>
 <body>
-    <h1>Skor peserta Sukan </h1>
+    <h1>Time </h1>
     <div class="container">
             <div class="table">
             <table border="1">
@@ -86,33 +86,16 @@ $result_select_scores = $connection->query($sql_select_scores);
 
     <div class="popup-form" id="myForm">
     <h3 class="panjang">Form Tambah Skor</h3>
-    <form class="panjang " action="time_process.php" method="POST">
-        <label for="nama">Nama Peserta:</label><br>
-        <select name="id" id="id">
-            <!-- Pengisian opsi dengan data dari database -->
-            <?php
-            // Sambung ke pangkalan data
-            include 'connection.php';
-
-            $sql_select_peserta = "SELECT students.Name AS nama, presence.PresenceID AS id FROM presence JOIN students ON presence.SportNumber = students.SportNumber WHERE presence.Duration";
-            $result_select_peserta = $connection->query($sql_select_peserta);
-            if ($result_select_peserta->num_rows > 0) {
-                while($row = $result_select_peserta->fetch_assoc()) {
-                    echo "<option value='" . $row['id'] . "'>" . $row['nama'] . "</option>";
-                }
-            } else {
-                echo "<option value=''>Tidak ada peserta dengan skor kosong</option>";
-            }
-            ?>
-        </select><br>
-
-        <label for="score">Duration:</label><br>
-        <input type="text" id="Duration" name="Duration"><br><br>
-        <input type="submit" name="submit" value="Submit">
+    <form class="panjang" action="dispro.php" method="POST">
+        <input type="hidden" id="idToUpdate" name="id">
+        <!-- Other form fields -->
+        <label for="score">Distance:</label><br>
+        <input type="text" id="score" name="Distance"><br><br>
+        <button type="submit" name="submit" value="Submit">Submit</button>
     </form>
-        <!-- Button to close the popup form -->
-        <button type="button" class="btn cancel" onclick="closeForm()">Close</button>
-    </div>
+    <!-- Button to close the popup form -->
+    <button type="button" class="btn cancel" onclick="closeForm()">Close</button>
+</div>
 
     <script>
         // Function to open the popup form
@@ -126,12 +109,12 @@ $result_select_scores = $connection->query($sql_select_scores);
         }
 
         // Function to open the update form with pre-filled data
-        function openUpdateForm(presenceID, Duration) {
-            // Set value pada input score
-            document.getElementById("Duration").value = Duration;
-            // Tambahkan action pada form untuk mengupdate data
-            document.getElementById("myForm").action = "time_process.php?id=" + presenceID;
-            // Tampilkan form popup
+        function openUpdateForm(presenceID, Distance) {
+             // Set value of PresenceID to hidden input field
+            document.getElementById("idToUpdate").value = presenceID;
+            // Set value of Distance to input field
+            document.getElementById("score").value = Distance;
+            // Show the form
             document.getElementById("myForm").style.display = "block";
         }
     </script>
