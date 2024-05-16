@@ -3,7 +3,7 @@ include 'connection.php';
 include 'menu_judge.php';
 $sql_check_all_zero = "SELECT * FROM presence WHERE Distance != 0";
 $result_check_all_zero = $connection->query($sql_check_all_zero);
-$sql_select_scores = "SELECT presence.PresenceID, students.Name AS nama, students.SportNumber AS nomor_sport, houses.HouseName AS rumah_sukan, presence.Distance AS Distance FROM presence JOIN students ON presence.SportNumber = students.SportNumber JOIN houses ON students.HouseID = houses.HouseID WHERE presence.Distance != 0";
+$sql_select_scores = "SELECT presence.PresenceID, students.Name AS nama, students.SportNumber AS nomor_sport, houses.HouseName AS rumah_sukan, presence.Distance AS Distance FROM presence JOIN students ON presence.SportNumber = students.SportNumber JOIN houses ON students.HouseID = houses.HouseID WHERE presence.Distance != 0 AND presence.MatchID = '1'";
 
 $result_select_scores = $connection->query($sql_select_scores);
 ?>
@@ -65,7 +65,7 @@ $result_select_scores = $connection->query($sql_select_scores);
             // Sambung ke pangkalan data
             include 'connection.php';
 
-            $sql_select_peserta = "SELECT students.Name AS nama, presence.PresenceID AS id FROM presence JOIN students ON presence.SportNumber = students.SportNumber WHERE presence.Distance = 0 ";
+            $sql_select_peserta = "SELECT students.Name AS nama, presence.PresenceID AS id FROM presence JOIN students ON presence.SportNumber = students.SportNumber WHERE presence.Distance = 0 AND presence.MatchID = '1' ";
             $result_select_peserta = $connection->query($sql_select_peserta);
             if ($result_select_peserta->num_rows > 0) {
                 while($row = $result_select_peserta->fetch_assoc()) {
