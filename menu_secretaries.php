@@ -81,8 +81,8 @@ $nama = $_SESSION['nama'];
                     </ul>
                 </li>
                  
-                 <li><a href="index.php">Import</a></li>
-                 <li><a href="index.php">Export</a></li>
+                 <li><a href="import2.php">Import</a></li>
+                 <li><a href="export.php">Export</a></li>
                  <li><a href="index.php">Logout</a></li>
                  <li><a  class="active"><?php echo $nama ; ?></a></li>
      

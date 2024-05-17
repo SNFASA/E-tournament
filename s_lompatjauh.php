@@ -56,7 +56,7 @@ $result_select_scores = $connection->query($sql_select_scores);
             </table>
             </div>
             <div class="form">
-    <h3 class="panjang">Form Tambah Distance</h3>
+    <h3 class="panjang">Form  Distance</h3>
     <form class="panjang " action="dispro.php" method="POST">
         <label for="nama">Nama Peserta:</label><br>
         <select name="id" id="id">
