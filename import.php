@@ -15,18 +15,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $fail = fopen($namafail , "r");
     if (!$fail) {
         // Penanganan kesalahan jika gagal membuka file
-       // echo "<script>alert('Gagal membuka file.'); window.history.back();</script>";
         exit();
     }
 
-    $Berjaya = false; // Inisialisasi variabel
+    $Berjaya = true; // Inisialisasi variabel
 
     while (!feof($fail)) {
         $medan = explode(",", fgets($fail));
 
         switch ($namajadual) {
             case "students":
-                $sql = "INSERT INTO students (SportNumber, Name,ClassID, HouseID, Members) VALUES (?, ?, ?, ?,?)";
+                $sql = "INSERT INTO students (SportNumber, Name, ClassID, HouseID, Members) VALUES (?, ?, ?, ?, ?)";
                 break;
             case "Houses":
                 $sql = "INSERT INTO houses (HouseID, HouseName, TotalPoints) VALUES (?, ?, ?)";
@@ -57,15 +56,43 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $stmt = $connection->prepare($sql);
         if (!$stmt) {
             // Penanganan kesalahan jika gagal mempersiapkan pernyataan
-            echo "<script>alert('Gagal mempersiapkan pernyataan SQL.');; window.history.back();</script>";
+            echo "<script>alert('Gagal mempersiapkan pernyataan SQL.'); window.history.back();</script>";
             exit();
         }
 
         // Bind parameters untuk prepared statement
-        $stmt->bind_param("ssss", $medan[0], $medan[1], $medan[2], $medan[3]);
+        switch ($namajadual) {
+            case "students":
+                $stmt->bind_param("sssss", $medan[0], $medan[1], $medan[2], $medan[3], $medan[4]);
+                break;
+            case "Houses":
+                $stmt->bind_param("sss", $medan[0], $medan[1], $medan[2]);
+                break;
+            case "Class":
+                $stmt->bind_param("ss", $medan[0], $medan[1]);
+                break;
+            case "houseteachers":
+                $stmt->bind_param("ssss", $medan[0], $medan[1], $medan[2], $medan[3]);
+                break;
+            case "judges":
+                $stmt->bind_param("sss", $medan[0], $medan[1], $medan[2]);
+                break;
+            case "matches":
+                $stmt->bind_param("ss", $medan[0], $medan[1]);
+                break;
+            case "presence":
+                $stmt->bind_param("ssssssss", $medan[0], $medan[1], $medan[2], $medan[3], $medan[4], $medan[5], $medan[6], $medan[7]);
+                break;
+            case "secretaries":
+                $stmt->bind_param("sss", $medan[0], $medan[1], $medan[2]);
+                break;
+            default:
+                echo "<script>alert('Data table tidak wujud.'); window.history.back();</script>";
+                exit(); // Keluar dari skrip jika nama tabel tidak valid
+        }
 
         if ($stmt->execute()) {
-            $Berjaya = true;
+            // Berhasil mengeksekusi pernyataan SQL
         } else {
             $Berjaya = false;
             break; // Keluar dari loop jika ada kesalahan
@@ -77,9 +104,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     fclose($fail);
 
     if ($Berjaya) {
-        echo "<script>alert('Berjaya import data.');; window.history.back();</script>";
+        echo "<script>alert('Berjaya import data.'); window.history.back();</script>";
     } else {
-        echo "<script>alert('Tidak berjaya import data.');; window.history.back();</script>";
+        echo "Error: " . $Berjaya . "<br>" . $connection->error;
     }
 }
 ?>

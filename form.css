@@ -20,7 +20,7 @@ form{
     font-size: 10px;
     text-align: center;
     color: #1B262C;
-    width: 350px;
+    width: 330px;
     justify-content: center;
 
     padding: 19px;
@@ -33,7 +33,7 @@ form{
 
 /*selain borang login */
 form.panjang,h3.panjang{
-    width: 350px;
+    width: 250px;
     border-color: #1B262C;
 
 }
