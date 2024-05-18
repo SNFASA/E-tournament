@@ -11,7 +11,7 @@ include('menu_secretaries.php');
 </head>
 <body> 
     <div class="kandungan">
-        <h3 class="panjang">IMPORT DATA</h3>
+        <h3 class="panjang">EXPORT DATA</h3>
         <form class="panjang" action="export2.php" method="post" enctype="multipart/form-data" class="import">
             <table>
                 <tr>

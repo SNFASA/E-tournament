@@ -18,6 +18,7 @@ $nama = $_SESSION['nama'];
                     <ul>
                          <li><a href="athletic_su.php">Olahragawan</a></li>
                          <li><a href="lst_su.php">Peserta Rumah Sukan</a></li>
+                         <li><a href="lst_guru.php">Guru Rumah Sukan</a></li>
                     </ul>
             </li>
                 <li>
@@ -46,6 +47,7 @@ $nama = $_SESSION['nama'];
                         <i class="fas fa-caret-down"></i>
                     </a>
                     <ul>
+                    <li><a href="list_juri.php">Juri</a></li>
                         <li><a href="pelajar_update2.php">Merentas Desa</a></li>
                         <li>
                             <a href="#">Sukan Tahunan
