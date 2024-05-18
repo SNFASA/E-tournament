@@ -10,6 +10,8 @@ include('menu_teacher3.php');
 <div class="two"><img src="assets/home.png" alt=""></div>
 </div>
 
-<footer class="footer">
-SAD UTHM PROJECT GROUP1, All Rights Reserved
+<footer class="footer" id="footer">
+    <script>
+        document.getElementById("footer").innerHTML = 'Copyright &copy; SAD UTHM PROJECT GROUP1, All Rights Reserved ' + new Date().getFullYear();
+    </script>
 </footer>
