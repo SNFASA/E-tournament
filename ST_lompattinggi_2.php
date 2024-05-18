@@ -115,7 +115,7 @@
             <button type="submit">Submit</button>
         </form>
     <center>
-        <H1>ACARA LAMPAT TINGGI</H1>
+        <H1>ACARA LOMPAT TINGGI</H1>
         <div class="accordion">
             <div class="accordion-item">
              <div class="accordion-header">Category L18<i class="fas fa-chevron-down accordion-toggle-icon"></i></div>
