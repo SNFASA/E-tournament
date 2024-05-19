@@ -133,11 +133,10 @@
     <?php
         include("connection.php");
 
-        // Periksa apakah kita sedang dalam mode update atau insert
         $action = isset($_GET['action']) ? $_GET['action'] : 'insert';
-        $id_to_update = isset($_GET['id']) ? $_GET['id'] : ''; // ID dari catatan yang akan diperbarui
+        $id_to_update = isset($_GET['id']) ? $_GET['id'] : '';
 
-        // Ambil data pelajar jika kita sedang dalam mode update
+        
         $student_data = [];
         if ($action == 'update' && $id_to_update) {
             $query = "SELECT * FROM students WHERE SportNumber = '$id_to_update'";
@@ -147,14 +146,14 @@
             }
         }
         
-        // Periksa apakah harus menampilkan popup secara otomatis
+        
         $show_popup = isset($_GET['show_popup']) && $_GET['show_popup'] === 'true';
     ?>
     <div class="popup-form" id="myForm">
         <h3>UPDATE / INSERT STUDENT</h3>
         <form class="form-container" action="insert_student.php" method="POST">
             <input type="hidden" name="action" value="<?php echo $action; ?>">
-                <input type="hidden" name="id" value="<?php echo $id_to_update; ?>"> <!-- Bidang tersembunyi untuk ID pelajar -->
+                <input type="hidden" name="id" value="<?php echo $id_to_update; ?>"> 
                 <table>
                     <tr>
                         <td><input type="text" name="SportNumber" placeholder="Sport Number" value="<?php echo isset($student_data['SportNumber']) ? $student_data['SportNumber'] : ''; ?>" pattern="[A-Z0-9]{4}" oninvalid="this.setCustomValidity('Sila masukkan 4 aksara')" oninput="this.setCustomValidity('')" required></td>

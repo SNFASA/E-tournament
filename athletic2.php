@@ -19,7 +19,7 @@
         <div class="div1"><h3>TOPEZ</h3></div>
         <div class="div2"><?php
                 //untuk count data dalam table 
-                $sql = "SELECT * FROM students WHERE SportNumber LIKE 'T%' AND MEMBERS = 'ATHLETIC' || 'athletic' || 'Olahragawan'";
+                $sql = "SELECT * FROM students WHERE SportNumber LIKE 'T%' AND MEMBERS = 'athletic'";
                 $result = mysqli_query($connection, $sql);
                 $num_rows = mysqli_num_rows($result);
                 echo "<div class='Total'>TOTAL: " . $num_rows . "</div>";
@@ -42,7 +42,7 @@
            
 
             // Dapatkan data dari pangkalan data
-            $sql = "SELECT * FROM students WHERE SportNumber LIKE 'T%'  AND MEMBERS = 'ATHLETIC' || 'athletic' || 'Olahragawan'";
+            $sql = "SELECT * FROM students WHERE SportNumber LIKE 'T%'  AND MEMBERS = 'athletic'";
             $result = mysqli_query($connection, $sql);
 
             // Paparkan data dalam jadual
