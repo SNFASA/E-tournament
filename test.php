@@ -1,122 +1,165 @@
-<?php
+<?php 
 include 'connection.php';
-include 'menu_judge.php';
-$sql_check_all_zero = "SELECT * FROM presence WHERE score != 0";
-$result_check_all_zero = $connection->query($sql_check_all_zero);
-$sql_select_scores = "SELECT presence.PresenceID, students.Name AS nama, students.SportNumber AS nomor_sport, houses.HouseName AS rumah_sukan, presence.Score AS score FROM presence JOIN students ON presence.SportNumber = students.SportNumber JOIN houses ON students.HouseID = houses.HouseID WHERE presence.score != 0";
-
-$result_select_scores = $connection->query($sql_select_scores);
+include 'menu_secretaries.php';
 ?>
-
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>E-Tournament</title>
-    <link rel="stylesheet" href="test.css">
-    <link rel="stylesheet" href="form.css">
+    <link rel="stylesheet" href="table.css">
     <link rel="stylesheet" href="button.css">
+    <link rel="stylesheet" href="menu.css">
+    <link rel="stylesheet" href="form.css">
+    <link rel="stylesheet" href="test.css">
+
+    <title>E-Tournament</title>
 </head>
 <body>
-    <h1>Skor peserta Sukan </h1>
-    <div class="container">
-            <div class="table">
-            <table border="1">
-                <tr>
-                    <th>Nama</th>
-                    <th>Nomor Sport</th>
-                    <th>Rumah Sukan</th>
-                    <th>Skor</th>
-                    <th>Action</th>
-                </tr>
-                <?php 
-                    if ($result_select_scores->num_rows > 0) {
-                        while($row = $result_select_scores->fetch_assoc()) { 
-                ?>
-                <tr>
-                    <td><?php echo $row['nama']; ?></td>
-                    <td><?php echo $row['nomor_sport']; ?></td>
-                    <td><?php echo $row['rumah_sukan']; ?></td>
-                    <td><?php echo $row['score']; ?></td>
-                    <td>
-                        <a href='delete_score.php?id=<?php echo $row['PresenceID']; ?>'>Delete</a>
-                        <button type="submit "onclick='openUpdateForm("<?php echo $row['PresenceID']; ?>", "<?php echo $row['score']; ?>")'>Update</button>
-                    </td>
-                </tr>
-                <?php 
-                }
-                    } else {
-                         echo "<tr><td colspan='5'>Tiada data yang ditemui</td></tr>";
-                    }
-                 ?>
+    <H1>KEDUDUKAN RUMAH SUKAN</H1>
+    <div class="parent">
+        <div class="div3">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Rumah Sukan</th>
+                        <th><img src="assets/1st.png" alt="" srcset="" style="width: 50px;"></th>
+                        <th><img src="assets/2nd.png" alt="" style="width: 50px;"></th>
+                        <th><img src="assets/3rd.png" alt="" style="width: 50px;"></th>
+                        <th>Jumlah Mata</th> 
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php
+           
 
+                        // Dapatkan data dari pangkalan data
+                        $sql = "SELECT * FROM Houses WHERE HouseID ";
+                        $result = mysqli_query($connection, $sql);
+
+                        // Paparkan data dalam jadual
+                        if (mysqli_num_rows($result) > 0) {
+                            while ($row = mysqli_fetch_assoc($result)) {
+                                echo "<tr>";
+                                echo "<td>" . $row['HouseName'] . "</td>";
+                                echo "<td>".$row['1st']."</td>";
+                                echo "<td>".$row['2nd']."</td>";
+                                echo "<td>".$row['3rd']."</td>";
+                                echo "<td>".$row['TotalPoints']."</td>";
+                                echo "</tr>";
+                            }
+                        } else {
+                            echo "<tr><td colspan='5'>Tiada data yang ditemui</td></tr>";
+                        }
+                    ?>
+                </tbody>
             </table>
-            </div>
-            <div class="form">
-    <h3 class="panjang">Form Tambah Skor</h3>
-    <form class="panjang " action="process.php" method="POST">
-        <label for="nama">Nama Peserta:</label><br>
-        <select name="id" id="id">
-            <!-- Pengisian opsi dengan data dari database -->
-            <?php
-            // Sambung ke pangkalan data
-            include 'connection.php';
-
-            $sql_select_peserta = "SELECT students.Name AS nama, presence.PresenceID AS id FROM presence JOIN students ON presence.SportNumber = students.SportNumber WHERE presence.Score = 0 ";
-            $result_select_peserta = $connection->query($sql_select_peserta);
-            if ($result_select_peserta->num_rows > 0) {
-                while($row = $result_select_peserta->fetch_assoc()) {
-                    echo "<option value='" . $row['id'] . "'>" . $row['nama'] . "</option>";
-                }
-            } else {
-                echo "<option value=''>Tidak ada peserta dengan skor kosong</option>";
-            }
-            ?>
-        </select><br>
-
-        <label for="score">Skor:</label><br>
-        <input type="text" id="score" name="score"><br><br>
-        <button type="submit" name="submit" value="Submit">Submit</button>
-    </form>
-</div>
-
+        </div>
     </div>
+    <center>
+        <H1>SENARAI PEMENANG </H1>
+        <div class="accordion">
+            <div class="accordion-item">
+             <div class="accordion-header">Acara lari 100m<i class="fas fa-chevron-down accordion-toggle-icon"></i></div>
+                <div class="accordion-content">
+                   
+                </div>
+            </div>
+            <div class="accordion-item">
+             <div class="accordion-header">Acara lari 200m<i class="fas fa-chevron-down accordion-toggle-icon"></i></div>
+                <div class="accordion-content">
+                   
+                </div>
+            </div>
+            <div class="accordion-item">
+             <div class="accordion-header">Acara lari 400m<i class="fas fa-chevron-down accordion-toggle-icon"></i></div>
+                <div class="accordion-content">
+                    
+                </div>
+            </div>
+            <div class="accordion-item">
+             <div class="accordion-header">Acara lari 800m<i class="fas fa-chevron-down accordion-toggle-icon"></i></div>
+                <div class="accordion-content">
+                    
+                </div>
+            </div>
+            <div class="accordion-item">
+             <div class="accordion-header">Acara lempar cakera<i class="fas fa-chevron-down accordion-toggle-icon"></i></div>
+                <div class="accordion-content">
+                    
+                </div>
+            </div>
+            <div class="accordion-item">
+             <div class="accordion-header">Acara lompat jauh<i class="fas fa-chevron-down accordion-toggle-icon"></i></div>
+                <div class="accordion-content">
+                   
+                </div>
+            </div>
+            <div class="accordion-item">
+             <div class="accordion-header">Acara lompat kijang<i class="fas fa-chevron-down accordion-toggle-icon"></i></div>
+                <div class="accordion-content">
+                   
+                </div>
+            </div>
+            <div class="accordion-item">
+             <div class="accordion-header">Acara lompat tinggi<i class="fas fa-chevron-down accordion-toggle-icon"></i></div>
+                <div class="accordion-content">
+                   
+                </div>
+            </div>
+            <div class="accordion-item">
+             <div class="accordion-header">Acara rejam lembing<i class="fas fa-chevron-down accordion-toggle-icon"></i></div>
+                <div class="accordion-content">
+                   
+                </div>
+            </div>
+            <div class="accordion-item">
+             <div class="accordion-header">Acara lontar peluru<i class="fas fa-chevron-down accordion-toggle-icon"></i></div>
+                <div class="accordion-content">
+                   
+                </div>
+            </div>
+        </div>
+       
+    </center>
+    <?php
+                    include 'connection.php'; // Include database connection file
 
-    <div class="popup-form" id="myForm">
-    <h3 class="panjang">Form Tambah Skor</h3>
-    <form class="panjang" action="dispro.php" method="POST">
-        <input type="hidden" id="idToUpdate" name="id">
-        <!-- Other form fields -->
-        <label for="score">Distance:</label><br>
-        <input type="text" id="score" name="Distance"><br><br>
-        <button type="submit" name="submit" value="Submit">Submit</button>
-    </form>
-    <!-- Button to close the popup form -->
-    <button type="button" class="btn cancel" onclick="closeForm()">Close</button>
-</div>
+                    // Retrieve data from the database
+                    $sql = "SELECT * FROM presence_table";
+                    $result = mysqli_query($connection, $sql);
 
-    <script>
-        // Function to open the popup form
-        function openPopupForm() {
-            document.getElementById("myForm").style.display = "block";
-        }
+                    if (mysqli_num_rows($result) > 0) {
+                    // Loop through each row
+                        while ($row = mysqli_fetch_assoc($result)) {
+                            // Store the data in variables
+                            $presenceId = $row['presenceid'];
+                            $sportNumber = $row['sportnumber'];
+                            $matchId = $row['matchid'];
+                            $distance = $row['distance'];
+                            $duration = $row['duration'];
+                            $score = $row['score'];
 
-        // Function to close the popup form
-        function closeForm() {
-            document.getElementById("myForm").style.display = "none";
-        }
+                        // Calculate top performers, update TotalPoints, and display winners (to be implemented)
+                        }
+                    } else {
+                        echo "<p>No data found.</p>";
+                    }
 
-        // Function to open the update form with pre-filled data
-        function openUpdateForm(presenceID, Distance) {
-             // Set value of PresenceID to hidden input field
-            document.getElementById("idToUpdate").value = presenceID;
-            // Set value of Distance to input field
-            document.getElementById("score").value = Distance;
-            // Show the form
-            document.getElementById("myForm").style.display = "block";
-        }
-    </script>
+                    // Close database connection
+                    mysqli_close($connection);
+        ?>
+         <?php
+            // Inside the while loop, after calculating top performers
+
+            // Update TotalPoints in the Houses table
+            $sqlUpdate = "UPDATE Houses SET TotalPoints = TotalPoints + $score WHERE HouseID = $houseId";
+            if (mysqli_query($connection, $sqlUpdate)) {
+                echo "TotalPoints updated successfully for HouseID: $houseId";
+            } else {
+                echo "Error updating TotalPoints: " . mysqli_error($connection);
+            }
+        ?>
 </body>
 </html>

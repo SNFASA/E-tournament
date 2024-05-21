@@ -30,6 +30,10 @@ $nama = $_SESSION['nama'];
                          <li><a href="ST_200M_SU.php">200m</a></li>
                          <li><a href="ST_400M_SU.php">400m</a></li>
                          <li><a href="ST_800M_SU.php">800m</a></li>
+                         <li><a href="J_4x100m.php">4x100m</a></li>
+                         <li><a href="J_4x200m.php">4x200m</a></li>
+                         <li><a href="J_4x400m.php">4x400m</a></li>
+                         <li><a href="J_4x800m.php">4x800m</a></li>
                          <li><a href="ST_lontorpeluru_SU.php">Lontar peluru</a></li>
                          <li><a  href="#">Lain<i class="fas fa-caret-right"></i>
                          </a>
@@ -58,6 +62,10 @@ $nama = $_SESSION['nama'];
                                 <li><a href="s_200m.php">200m</a></li>
                                 <li><a href="s_400m.php">400m</a></li>
                                 <li><a href="s_800m.php">800m</a></li>
+                                <li><a href="s_4x100m.php">4x100m</a></li>
+                                <li><a href="s_4x200m.php">4x200m</a></li>
+                                <li><a href="s_4x400m.php">4x400m</a></li>
+                                <li><a href="s_4x800m.php">4x800m</a></li>
                                 <li><a href="s_lontorpeluru.php">Lontar peluru</a></li>
                                 <li><a  href="#">Lain<i class="fas fa-caret-right"></i></a>
                                     <ul>

@@ -43,3 +43,8 @@ h1{
     padding-top: 20px;
     font-family: Verdana, Geneva, Tahoma, sans-serif;
 }
+
+table img {
+    width: 50px; /* Adjust the width as per your requirement */
+    height: auto; /* Maintain aspect ratio */
+}

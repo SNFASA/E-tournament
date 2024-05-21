@@ -29,6 +29,10 @@ $nama = $_SESSION['nama'];
                          <li><a href="ST_200M_4.php">200m</a></li>
                          <li><a href="ST_400M_4.php">400m</a></li>
                          <li><a href="ST_800M_4.php">800m</a></li>
+                         <li><a href="s_4x100m.php">4x100m</a></li>
+                        <li><a href="s_4x200m.php">4x200m</a></li>
+                        <li><a href="s_4x400m.php">4x400m</a></li>
+                        <li><a href="s_4x800m.php">4x800m</a></li>
                          <li><a href="ST_lontorpeluru_4.php">Lontar peluru</a></li>
                          <li><a  href="#">Lain<i class="fas fa-caret-right"></i>
                          </a>
