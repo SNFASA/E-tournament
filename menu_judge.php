@@ -34,6 +34,7 @@ $nama = $_SESSION['nama'];
                              <li><a href="J_lompatjauh.php">Lompat jauh</a></li>
                              <li><a href="J_lompattinggi.php">Lompat tinggi</a></li>
                              <li><a href="J_lompatkijang.php">Lompat kijang</a></li>
+                             <li><a href="J_tariktali.php">Tarik tali</a></li>
                          </ul>
                     </ul>
                 </li>

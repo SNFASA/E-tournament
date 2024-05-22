@@ -30,10 +30,10 @@ $nama = $_SESSION['nama'];
                          <li><a href="ST_200M_SU.php">200m</a></li>
                          <li><a href="ST_400M_SU.php">400m</a></li>
                          <li><a href="ST_800M_SU.php">800m</a></li>
-                         <li><a href="J_4x100m.php">4x100m</a></li>
-                         <li><a href="J_4x200m.php">4x200m</a></li>
-                         <li><a href="J_4x400m.php">4x400m</a></li>
-                         <li><a href="J_4x800m.php">4x800m</a></li>
+                         <li><a href="ST_4x100m_SU.php">4x100m</a></li>
+                         <li><a href="ST_4x200m_SU.php">4x200m</a></li>
+                         <li><a href="ST_4x400m_SU.php">4x400m</a></li>
+                         <li><a href="ST_4x800m_SU.php">4x800m</a></li>
                          <li><a href="ST_lontorpeluru_SU.php">Lontar peluru</a></li>
                          <li><a  href="#">Lain<i class="fas fa-caret-right"></i>
                          </a>
@@ -43,6 +43,7 @@ $nama = $_SESSION['nama'];
                              <li><a href="ST_lompatjauh_SU.php">Lompat jauh</a></li>
                              <li><a href="ST_lompattinggi_SU.php">Lompat tinggi</a></li>
                              <li><a href="ST_lompatkijang_SU.php">Lompat kijang</a></li>
+                             <li><a href="ST_tariktali_SU.php">Tarik tali</a></li>
                          </ul>
                     </ul>
                 </li>
@@ -74,6 +75,8 @@ $nama = $_SESSION['nama'];
                                         <li><a href="s_lompatjauh.php">Lompat jauh</a></li>
                                         <li><a href="s_lompattinggi.php">Lompat tinggi</a></li>
                                         <li><a href="s_lompatkijang.php">Lompat kijang</a></li>
+                                        <li><a href="s_tariktali.php">Tarik Tali</a></li>
+                                        
                                     </ul>
                                 </li>
                                    

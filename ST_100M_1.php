@@ -123,7 +123,7 @@
                 <div class="accordion-content">
                     <?php
                         include 'connection.php';
-                        $sql = "SELECT * FROM presence WHERE Category = 'L18' AND MatchID ='1'";
+                        $sql = "SELECT * FROM presence WHERE  SportNumber LIKE 'N%' AND Category = 'L18' AND MatchID ='1'";
                         $result = mysqli_query($connection, $sql);
                         while ($presence = mysqli_fetch_array($result)) {
                             $sportNumber = $presence['SportNumber'];
@@ -149,7 +149,7 @@
                 <div class="accordion-content">
                     <?php
                         include 'connection.php';
-                        $sql = "SELECT * FROM presence WHERE Category = 'P18' AND MatchID ='1'";
+                        $sql = "SELECT * FROM presence WHERE SportNumber LIKE 'N%' AND Category = 'P18' AND MatchID ='1'";
                         $result = mysqli_query($connection, $sql);
                         while ($presence = mysqli_fetch_array($result)) {
                             $sportNumber = $presence['SportNumber'];
@@ -175,7 +175,7 @@
                 <div class="accordion-content">
                     <?php
                         include 'connection.php';
-                        $sql = "SELECT * FROM presence WHERE Category = 'L15' AND MatchID ='1'";
+                        $sql = "SELECT * FROM presence WHERE SportNumber LIKE 'N%' AND Category = 'L15' AND MatchID ='1'";
                         $result = mysqli_query($connection, $sql);
                         while ($presence = mysqli_fetch_array($result)) {
                             $sportNumber = $presence['SportNumber'];
@@ -201,7 +201,7 @@
                 <div class="accordion-content">
                     <?php
                         include 'connection.php';
-                        $sql = "SELECT * FROM presence WHERE Category = 'P15' AND MatchID ='1'";
+                        $sql = "SELECT * FROM presence WHERE SportNumber LIKE 'N%' AND Category = 'P15' AND MatchID ='1'";
                         $result = mysqli_query($connection, $sql);
                         while ($presence = mysqli_fetch_array($result)) {
                             $sportNumber = $presence['SportNumber'];
@@ -227,7 +227,7 @@
                 <div class="accordion-content">
                     <?php
                         include 'connection.php';
-                        $sql = "SELECT * FROM presence WHERE Category = 'L14' AND MatchID ='1'";
+                        $sql = "SELECT * FROM presence WHERE SportNumber LIKE 'N%' AND Category = 'L14' AND MatchID ='1'";
                         $result = mysqli_query($connection, $sql);
                         while ($presence = mysqli_fetch_array($result)) {
                             $sportNumber = $presence['SportNumber'];
@@ -253,7 +253,7 @@
                 <div class="accordion-content">
                     <?php
                         include 'connection.php';
-                        $sql = "SELECT * FROM presence WHERE Category = 'P14' AND MatchID ='1'";
+                        $sql = "SELECT * FROM presence WHERE SportNumber LIKE 'N%' AND Category = 'P14' AND MatchID ='1'";
                         $result = mysqli_query($connection, $sql);
                         while ($presence = mysqli_fetch_array($result)) {
                             $sportNumber = $presence['SportNumber'];

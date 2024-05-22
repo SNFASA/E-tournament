@@ -29,10 +29,10 @@ $nama = $_SESSION['nama'];
                          <li><a href="ST_200M_1.php">200m</a></li>
                          <li><a href="ST_400M_1.php">400m</a></li>
                          <li><a href="ST_800M_1.php">800m</a></li>
-                         <li><a href="s_4x100m.php">4x100m</a></li>
-                        <li><a href="s_4x200m.php">4x200m</a></li>
-                        <li><a href="s_4x400m.php">4x400m</a></li>
-                        <li><a href="s_4x800m.php">4x800m</a></li>
+                         <li><a href="ST_4x100m_1.php">4x100m</a></li>
+                        <li><a href="ST_4x200m_1.php">4x200m</a></li>
+                        <li><a href="ST_4x400m_1.php">4x400m</a></li>
+                        <li><a href="ST_4x800m_1.php">4x800m</a></li>
                          <li><a href="ST_lontorpeluru_1.php">Lontar peluru</a></li>
                          <li><a  href="#">Lain<i class="fas fa-caret-right"></i>
                          </a>
@@ -42,6 +42,7 @@ $nama = $_SESSION['nama'];
                              <li><a href="ST_lompatjauh_1.php">Lompat jauh</a></li>
                              <li><a href="ST_lompattinggi_1.php">Lompat tinggi</a></li>
                              <li><a href="ST_lompatkijang_1.php">Lompat kijang</a></li>
+                             <li><a href="ST_tariktali_1.php">tarik tali</a></li>
                          </ul>
                     </ul>
                 </li>
