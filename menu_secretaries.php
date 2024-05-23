@@ -89,7 +89,7 @@ $nama = $_SESSION['nama'];
                     <i class="fas fa-caret-down"></i>
                     </a>
                     <ul>
-                         <li><a href="pelajar_insert2.php">Sukan Tahuan</a></li>
+                         <li><a href="Result_ST.php">Sukan Tahuan</a></li>
                          <li><a href="pelajar_update2.php">Merentas Desa</a></li>
                     </ul>
                 </li>

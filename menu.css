@@ -27,6 +27,7 @@ body {
     display: flex;
     flex-direction: column;
     position: relative;
+    
 }
 
 /* Menu styling */
@@ -35,6 +36,7 @@ div.menu {
     height: 10%;
     padding: 0px;
     margin: 0px auto;
+    
 }
 
 h3.menu {
