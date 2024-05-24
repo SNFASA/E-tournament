@@ -32,6 +32,7 @@ function sortDuration($array) {
     return $array;
 }
 
+// Function calculateScore untuk menghitung skor dan peringkat
 function calculateScore($presenceID, $score, $ranking, $connection) {
     try {
         $stmt = $connection->prepare("UPDATE presence SET Score = :score, Ranking = :ranking WHERE PresenceID = :presenceID");
@@ -60,6 +61,7 @@ function calculateTotalPoint($houseID, $connection) {
     }
 }
 
+// Array untuk menyimpan skor sesuai dengan peringkat untuk setiap acara
 $rankScore = array(
     1 => array(1 => 7, 2 => 5, 3 => 3, 4 => 1),
     2 => array(1 => 7, 2 => 5, 3 => 3, 4 => 1),
@@ -79,50 +81,58 @@ $rankScore = array(
 );
 
 try {
-    $stmt = $connection->query("SELECT * FROM presence");
-    $presences = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    // Mulai blok try
+    for ($i = 12; $i <= 15; $i++) {
+        // Loop untuk setiap MatchID dari 12 hingga 15
 
-    // Kumpulkan mengikut MatchID
-    $groupedPresences = [];
-    foreach ($presences as $presence) {
-        $matchID = $presence['MatchID'];
-        if (!isset($groupedPresences[$matchID])) {
-            $groupedPresences[$matchID] = [];
-        }
-        $groupedPresences[$matchID][] = $presence;
-    }
+        // Eksekusi kueri UPDATE untuk menghitung peringkat menggunakan DENSE_RANK()
+        $stmt = $connection->prepare("UPDATE presence p1
+            JOIN (
+                SELECT PresenceID, DENSE_RANK() OVER (ORDER BY Duration ASC) AS NewRank
+                FROM presence
+                WHERE MatchID = :matchID
+            ) AS ranked_data
+            ON p1.PresenceID = ranked_data.PresenceID
+            SET p1.Ranking = ranked_data.NewRank;
+        ");
+        $stmt->bindParam(':matchID', $i);
+        $stmt->execute();
 
-    foreach ($groupedPresences as $matchID => $presences) {
-        // Sorting berdasarkan MatchID
-        if (in_array($matchID, [5, 6, 8, 9])) {
-            $sortedArray = sortDistance($presences);
-        } else {
-            $sortedArray = sortDuration($presences);
-        }
+        // Mendapatkan skor dari array $rankScore
+        $scoreArray = isset($rankScore[$i]) ? $rankScore[$i] : array();
 
-        $scoreForMatchID = isset($rankScore[$matchID]) ? $rankScore[$matchID] : [];
+        // Mendapatkan semua data kehadiran untuk pertandingan saat ini
+        $stmt = $connection->prepare("SELECT * FROM presence WHERE MatchID = :matchID");
+        $stmt->bindParam(':matchID', $i);
+        $stmt->execute();
+        $presences = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-        foreach ($sortedArray as $index => $presence) {
+        // Menghitung dan memperbarui skor berdasarkan array $rankScore
+        foreach ($presences as $index => $presence) {
             $presenceID = $presence['PresenceID'];
-            $sportNumber = $presence['SportNumber'];
-            $ranking = $index + 1;
-            $score = isset($scoreForMatchID[$ranking]) ? $scoreForMatchID[$ranking] : 1;
-
+            $ranking = $presence['Ranking'];
+            $score = isset($scoreArray[$ranking]) ? $scoreArray[$ranking] : 0;
             calculateScore($presenceID, $score, $ranking, $connection);
+        }
 
-            $stmt = $connection->prepare("SELECT HouseID FROM students WHERE SportNumber = :sportNumber");
-            $stmt->bindParam(':sportNumber', $sportNumber);
-            $stmt->execute();
-            $student = $stmt->fetch(PDO::FETCH_ASSOC);
-            $houseID = $student['HouseID'];
+        // Menghitung dan memperbarui TotalPoints untuk setiap rumah sukan
+        $stmt = $connection->query("SELECT DISTINCT HouseID FROM students");
+        $houseIDs = $stmt->fetchAll(PDO::FETCH_COLUMN);
 
+        foreach ($houseIDs as $houseID) {
             calculateTotalPoint($houseID, $connection);
         }
+
+        // Tambahkan pesan echo untuk mengetahui apakah query dijalankan tanpa kesalahan
+        //echo "UPDATE success for MatchID: $i<br>";
     }
+    // Akhir blok try
 } catch (PDOException $e) {
     echo "Error: " . $e->getMessage();
 }
 ?>
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -215,92 +225,92 @@ try {
 </div>
 
 <center>
-<h1>Senarai pemenang </h1>
-<?php
-try {
-    $stmt = $connection->query("SELECT * FROM presence");
-    $presences = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    <h1>Senarai pemenang</h1>
+    <?php
+    try {
+        $stmt = $connection->query("SELECT * FROM presence");
+        $presences = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-    $events = array(
-        1 => "Acara 100m" ,
-        2 => "Acara 200m",
-        3 => "Acara 400m" ,
-        4 => "Acara 800m" ,
-        5 => "Acara Lompat tinggi",
-        6 => "Acara Lompat Jauh" ,
-        7 => "Lompat Kijang",
-        8 => "Acara Lempar Cakera",
-        9 => "Acara Lontar Peluru" ,
-        10 => "Acara Rejam Lembing",
-        11 => "Acara Tarik Tali",
-        12 => "Acara 4x100m",
-        13 => "Acara 4x200m",
-        14 => "Acara 4x400m",
-        15 => "Acara 4x800m",
-    );
+        $events = array(
+            1 => "Acara 100m",
+            2 => "Acara 200m",
+            3 => "Acara 400m",
+            4 => "Acara 800m",
+            5 => "Acara Lompat tinggi",
+            6 => "Acara Lompat Jauh",
+            7 => "Lompat Kijang",
+            8 => "Acara Lempar Cakera",
+            9 => "Acara Lontar Peluru",
+            10 => "Acara Rejam Lembing",
+            11 => "Acara Tarik Tali",
+            12 => "Acara 4x100m",
+            13 => "Acara 4x200m",
+            14 => "Acara 4x400m",
+            15 => "Acara 4x800m",
+        );
 
-    foreach ($events as $matchID => $eventName) {
-        ?>
-         
-        <div class="accordion">
-        <div class="accordion-item">
-            <div class="accordion-header"><?php echo $eventName; ?><i class="fas fa-chevron-down accordion-toggle-icon"></i></div>
-            <div class="accordion-content">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Ranking</th>
-                            <th>Sport Number</th>
-                            <th>Nama</th>
-                            <th>Kategori</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <?php
-                        $sql = "SELECT * FROM presence WHERE MatchID = :matchID ORDER BY Ranking LIMIT 3 ";
-                        $stmt = $connection->prepare($sql);
-                        $stmt->bindParam(':matchID', $matchID);
-                        $stmt->execute();
-                        $count = 1;
-                        while ($presence = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                            $sportNumber = $presence['SportNumber'];
-                            $query = "SELECT Name FROM students WHERE SportNumber = '$sportNumber'";
-                            $studentResult = $connection->query($query);
-                            $student = $studentResult->fetch(PDO::FETCH_ASSOC);
-                            ?>
-                            <tr>
-                                <td>
-                                    <?php
-                                    if ($count == 1) {
-                                        echo '<img src="assets/1st.png" alt="1st" style="width: 20px;">';
-                                    } elseif ($count == 2) {
-                                        echo '<img src="assets/2nd.png" alt="2nd" style="width: 20px;">';
-                                    } elseif ($count == 3) {
-                                        echo '<img src="assets/3rd.png" alt="3rd" style="width: 20px;">';
-                                    }
+        foreach ($events as $matchID => $eventName) {
+            ?>
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header"><?php echo $eventName; ?><i class="fas fa-chevron-down accordion-toggle-icon"></i></div>
+                    <div class="accordion-content">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Ranking</th>
+                                    <th>Sport Number</th>
+                                    <th>Nama</th>
+                                    <th>Kategori</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php
+                                $sql = "SELECT * FROM presence WHERE MatchID = :matchID AND Ranking <= " . (($matchID <= 10) ? 3 : 3)." ORDER BY Ranking ASC";
+                                $stmt = $connection->prepare($sql);
+                                $stmt->bindParam(':matchID', $matchID);
+                                $stmt->execute();
+                                while ($presence = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                                    $sportNumber = $presence['SportNumber'];
+                                    $query = "SELECT Name FROM students WHERE SportNumber = '$sportNumber'";
+                                    $studentResult = $connection->query($query);
+                                    $student = $studentResult->fetch(PDO::FETCH_ASSOC);
                                     ?>
-                                </td>
-                                <td><?php echo $presence['SportNumber']; ?></td>
-                                <td><?php echo $student['Name']; ?></td>
-                                <td><?php echo $presence['Category']; ?></td>
-                            </tr>
-                            <?php
-                            $count++;
-                        }
-                        ?>
-                    </tbody>
-                </table>
+                                    <tr>
+                                        <td>
+                                        <?php
+                                            if ($presence['Ranking'] == 1) {
+                                                echo '<img src="assets/1st.png" alt="1st" style="width: 20px;">';
+                                            } elseif ($presence['Ranking'] == 2) {
+                                                echo '<img src="assets/2nd.png" alt="2nd" style="width: 20px;">';
+                                            } elseif ($presence['Ranking'] == 3) {
+                                                echo '<img src="assets/3rd.png" alt="3rd" style="width: 20px;">';
+                                            } else {
+                                                echo $presence['Ranking'];
+                                            }
+                                            ?>
+                                        </td>
+                                        <td><?php echo $presence['SportNumber']; ?></td>
+                                        <td><?php echo $student['Name']; ?></td>
+                                        <td><?php echo $presence['Category']; ?></td>
+                                    </tr>
+                                    <?php
+                                    $count++;
+                                }
+                                ?>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
-        </div>
-    
-        <?php
+            <?php
+        }
+    } catch (PDOException $e) {
+        echo "Error: " . $e->getMessage();
     }
-} catch (PDOException $e) {
-    echo "Error: " . $e->getMessage();
-}
-?>
-</div>
+    ?>
 </center>
+
 
 <script>
     const accordionItems = document.querySelectorAll('.accordion-item');
