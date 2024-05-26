@@ -20,7 +20,7 @@ $result_select_scores = $connection->query($sql_select_scores);
     <link rel="stylesheet" href="button.css">
 </head>
 <body>
-    <h1>Lari 4x100m</h1>
+    <h1>Lari 4x200m</h1>
     <div class="container">
             <div class="table">
             <table border="1">
