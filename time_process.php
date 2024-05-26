@@ -19,7 +19,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         // Execute the query
         if ($connection->query($sql_update_score) === TRUE) {
             // If the update is successful, display a success message and navigate back
-            header("Location: time.php");
+            header("Location: {$_SERVER['HTTP_REFERER']}");
             exit();
         } else {
             // If there's an error, display the error message

@@ -11,7 +11,7 @@ $sql_update_score = "UPDATE `presence` SET `Score` = '0' WHERE `presence`.`Prese
 
 if ($connection->query($sql_update_score) === TRUE) {
     // Redirect kembali ke laman sebelumnya jika kueri berhasil
-    header("Location: test.php");
+    header("Location: {$_SERVER['HTTP_REFERER']}");
     exit();
 } else {
     // Tampilkan pesan kesalahan jika kueri gagal

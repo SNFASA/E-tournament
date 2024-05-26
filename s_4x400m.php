@@ -86,11 +86,11 @@ $result_select_scores = $connection->query($sql_select_scores);
 
     <div class="popup-form" id="myForm">
     <h3 class="panjang">Form Time</h3>
-    <form class="panjang" action="dispro.php" method="POST">
+    <form class="panjang" action="dupro.php" method="POST">
         <input type="hidden" id="idToUpdate" name="id">
         <!-- Other form fields -->
         <label for="score">Distance:</label><br>
-        <input type="text" id="score" name="Distance"><br><br>
+        <input type="text" id="score" name="Duration"><br><br>
         <button type="submit" name="submit" value="Submit">Submit</button>
     </form>
     <!-- Button to close the popup form -->
@@ -109,11 +109,11 @@ $result_select_scores = $connection->query($sql_select_scores);
         }
 
         // Function to open the update form with pre-filled data
-        function openUpdateForm(presenceID, Distance) {
+        function openUpdateForm(presenceID, Duration) {
              // Set value of PresenceID to hidden input field
             document.getElementById("idToUpdate").value = presenceID;
             // Set value of Distance to input field
-            document.getElementById("score").value = Distance;
+            document.getElementById("score").value = Duration;
             // Show the form
             document.getElementById("myForm").style.display = "block";
         }

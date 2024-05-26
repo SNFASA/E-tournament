@@ -12,7 +12,7 @@ if(isset($_GET['id'])) {
 
     if ($connection->query($sql_update_distance) === TRUE) {
         // Redirect kembali ke laman sebelumnya jika kueri berhasil
-        header("Location: Distance.php");
+        header("Location: {$_SERVER['HTTP_REFERER']}");
         exit();
     } else {
         // Tampilkan pesan kesalahan jika kueri gagal

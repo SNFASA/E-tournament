@@ -11,7 +11,7 @@ $nama = $_SESSION['nama'];
         <label class="logo">E-Tournament</label>
         <ul>
             <li><a href="home_judge.php">Home</a></li>
-            <li> <a href="#">Merentas Desa</a></li>
+            <li> <a href="s_rentasdesa.php">Merentas Desa</a></li>
                 <li>
                     <a href="#">Sukan Tahunan
                     <i class="fas fa-caret-down"></i>

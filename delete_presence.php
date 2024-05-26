@@ -14,7 +14,7 @@ if(isset($_GET['id'])) {
 
         if($result) {
             // Redirect semula ke laman senarai data
-            header("Location: matches.php");
+            header("Location: {$_SERVER['HTTP_REFERER']}");
             exit();
         } else {
             // Handle errors if deletion fails

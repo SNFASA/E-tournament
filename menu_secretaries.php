@@ -53,7 +53,7 @@ $nama = $_SESSION['nama'];
                     </a>
                     <ul>
                     <li><a href="list_juri.php">Juri</a></li>
-                        <li><a href="pelajar_update2.php">Merentas Desa</a></li>
+                        <li><a href="s_rentasdesa.php">Merentas Desa</a></li>
                         <li>
                             <a href="#">Sukan Tahunan
                                 <i class="fas fa-caret-right"></i>

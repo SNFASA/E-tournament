@@ -29,7 +29,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['submit'])) {
             // Execute the query to update the duration for the matching category
             if ($connection->query($sql_update_duration_category) === TRUE) {
                 // If the update is successful, display a success message and navigate back
-                header("Location: test.php");
+                header("Location: {$_SERVER['HTTP_REFERER']}");
                 exit();
             } else {
                 // If there's an error, display the error message
@@ -37,7 +37,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['submit'])) {
             }
         } else {
             // If MatchID is not in the range 12-15, navigate back to the appropriate page
-            header("Location: test.php");
+            header("Location: {$_SERVER['HTTP_REFERER']}");
             exit();
         }
     } else {
