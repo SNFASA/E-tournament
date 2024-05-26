@@ -27,12 +27,11 @@ function sortDistance($array) {
 
 function sortDuration($array) {
     usort($array, function($a, $b) {
-        return $b['Duration'] <=> $a['Duration'];  // Urutan menurun  untuk Duration
+        return $b['Duration'] <=> $a['Duration'];  // Urutan menurun untuk Duration
     });
     return $array;
 }
 
-// Function calculateScore untuk menghitung skor dan peringkat
 function calculateScore($presenceID, $score, $ranking, $connection) {
     try {
         $stmt = $connection->prepare("UPDATE presence SET Score = :score, Ranking = :ranking WHERE PresenceID = :presenceID");
@@ -61,7 +60,6 @@ function calculateTotalPoint($houseID, $connection) {
     }
 }
 
-// Array untuk menyimpan skor sesuai dengan peringkat untuk setiap acara
 $rankScore = array(
     1 => array(1 => 7, 2 => 5, 3 => 3, 4 => 1),
     2 => array(1 => 7, 2 => 5, 3 => 3, 4 => 1),
@@ -82,19 +80,50 @@ $rankScore = array(
 
 try {
     // Mulai blok try
-    for ($i = 12; $i <= 15; $i++) {
-        // Loop untuk setiap MatchID dari 12 hingga 15
+    for ($i = 1; $i <= 15; $i++) {
+        // Loop untuk setiap MatchID dari 1 hingga 15
 
-        // Eksekusi kueri UPDATE untuk menghitung peringkat menggunakan DENSE_RANK()
-        $stmt = $connection->prepare("UPDATE presence p1
-            JOIN (
-                SELECT PresenceID, DENSE_RANK() OVER (ORDER BY Duration ASC) AS NewRank
-                FROM presence
-                WHERE MatchID = :matchID
-            ) AS ranked_data
-            ON p1.PresenceID = ranked_data.PresenceID
-            SET p1.Ranking = ranked_data.NewRank;
-        ");
+        // Eksekusi kueri UPDATE untuk menghitung peringkat
+        if ($i >= 1 && $i <= 4) {
+            // Sorting berdasarkan Duration untuk MatchID 1-4
+            $stmt = $connection->prepare("UPDATE presence p1
+                JOIN (
+                    SELECT PresenceID, DENSE_RANK() OVER (ORDER BY Duration DESC) AS NewRank
+                    FROM presence
+                    WHERE MatchID = :matchID
+                ) AS ranked_data
+                ON p1.PresenceID = ranked_data.PresenceID
+                SET p1.Ranking = ranked_data.NewRank;
+            ");
+        } elseif ($i >= 12 && $i <= 15) {
+            // Sorting berdasarkan DENSE_RANK untuk MatchID 12-15
+            $stmt = $connection->prepare("UPDATE presence p1
+                JOIN (
+                    SELECT PresenceID, DENSE_RANK() OVER (ORDER BY Duration ASC) AS NewRank
+                    FROM presence
+                    WHERE MatchID = :matchID
+                ) AS ranked_data
+                ON p1.PresenceID = ranked_data.PresenceID
+                SET p1.Ranking = ranked_data.NewRank;
+            ");
+        } else {
+            // Sorting berdasarkan Distance untuk MatchID 5-11
+            $stmt = $connection->prepare("UPDATE presence p1
+                JOIN (
+                    SELECT PresenceID, Distance,
+                           @curRank := IF(@prevVal = Distance, @curRank, @incRank) AS NewRank,
+                           @incRank := @incRank + 1,
+                           @prevVal := Distance
+                    FROM presence
+                    JOIN (SELECT @curRank :=0, @prevVal := NULL, @incRank := 1) r
+                    WHERE MatchID = :matchID
+                    ORDER BY Distance DESC
+                ) AS ranked_data
+                ON p1.PresenceID = ranked_data.PresenceID
+                SET p1.Ranking = ranked_data.NewRank;
+            ");
+        }
+
         $stmt->bindParam(':matchID', $i);
         $stmt->execute();
 
@@ -131,7 +160,6 @@ try {
     echo "Error: " . $e->getMessage();
 }
 ?>
-
 
 <!DOCTYPE html>
 <html lang="en">
