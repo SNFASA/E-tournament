@@ -51,8 +51,8 @@ $nama = $_SESSION['nama'];
                     <i class="fas fa-caret-down"></i>
                     </a>
                     <ul>
-                         <li><a href="Result_ST.php">Sukan Tahuan</a></li>
-                         <li><a href="pelajar_update2.php">Merentas Desa</a></li>
+                         <li><a href="Result_ST3.php">Sukan Tahuan</a></li>
+                         <li><a href="Result_rentasdesa3.php">Merentas Desa</a></li>
                     </ul>
                 </li>
                  <li><a href="index.php">Logout</a></li>

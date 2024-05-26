@@ -46,11 +46,13 @@ function calculateScore($presenceID, $score, $ranking, $connection) {
 
 function calculateTotalPoint($houseID, $connection) {
     try {
-        $stmt = $connection->prepare("SELECT SUM(p.Score) AS TotalPoints FROM presence p JOIN students s ON p.SportNumber = s.SportNumber WHERE s.HouseID = :houseID");
+        // Hitung total nilai (Score) hanya untuk MatchID antara 1 dan 15
+        $stmt = $connection->prepare("SELECT SUM(p.Score) AS TotalPoints FROM presence p JOIN students s ON p.SportNumber = s.SportNumber WHERE s.HouseID = :houseID AND p.MatchID BETWEEN 1 AND 15");
         $stmt->bindParam(':houseID', $houseID);
         $stmt->execute();
         $result = $stmt->fetch(PDO::FETCH_ASSOC);
 
+        // Update total nilai (TotalPoints) pada tabel houses
         $stmt = $connection->prepare("UPDATE houses SET TotalPoints = :totalPoints WHERE HouseID = :houseID");
         $stmt->bindParam(':totalPoints', $result['TotalPoints']);
         $stmt->bindParam(':houseID', $houseID);
@@ -59,6 +61,7 @@ function calculateTotalPoint($houseID, $connection) {
         echo "Error: " . $e->getMessage();
     }
 }
+
 
 $rankScore = array(
     1 => array(1 => 7, 2 => 5, 3 => 3, 4 => 1),

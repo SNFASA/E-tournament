@@ -90,7 +90,7 @@ $nama = $_SESSION['nama'];
                     </a>
                     <ul>
                          <li><a href="Result_ST.php">Sukan Tahuan</a></li>
-                         <li><a href="pelajar_update2.php">Merentas Desa</a></li>
+                         <li><a href="Result_rentasdesa.php">Merentas Desa</a></li>
                     </ul>
                 </li>
                  
