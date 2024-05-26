@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Apr 28, 2024 at 01:35 PM
+-- Generation Time: May 26, 2024 at 06:53 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.0.30
 
@@ -65,10 +65,10 @@ CREATE TABLE `houses` (
 --
 
 INSERT INTO `houses` (`HouseID`, `HouseName`, `TotalPoints`) VALUES
-('1', 'Nilam', 10),
-('2', 'Topez ', 10),
-('3', 'Delima', 10),
-('4', 'zamrud', 10);
+('1', 'Nilam', 70),
+('2', 'Topez ', NULL),
+('3', 'Delima', 67),
+('4', 'zamrud', 7);
 
 -- --------------------------------------------------------
 
@@ -92,7 +92,7 @@ INSERT INTO `houseteachers` (`TeacherID`, `TeacherName`, `Password`, `HouseID`) 
 ('G002', 'amil', '4000', '2'),
 ('G003', 'haziq', '5000', '3'),
 ('G004', 'ECAH', '6000', '4'),
-('G005', 'WAK SIDIK', '700', '3');
+('G005', 'MUHAMMAD', '1234', '2');
 
 -- --------------------------------------------------------
 
@@ -111,17 +111,15 @@ CREATE TABLE `judges` (
 --
 
 INSERT INTO `judges` (`JudgeID`, `JudgeName`, `Password`) VALUES
+('J002', 'aziman', '1234'),
 ('J01', 'abu', '2000'),
-('J02', 'ALI', '1234'),
+('J011', 'id', '1234'),
 ('J03', 'BAKAR', '1234'),
 ('J04', 'ALI', '1234'),
 ('J05', 'ABU', '1234'),
 ('J06', 'ABI', '1234'),
 ('J07', 'ZARUL', '1234'),
-('J08', 'AMIR', '1234'),
-('J09', 'AKMAL', '1234'),
-('J10', 'MIFZAL', '1234'),
-('J11', 'FAHMI', '1234');
+('J08', 'AMIR', '1234');
 
 -- --------------------------------------------------------
 
@@ -149,7 +147,12 @@ INSERT INTO `matches` (`MatchID`, `MatchName`) VALUES
 (8, 'Lempar Cakera'),
 (9, 'Lontar Peluru'),
 (10, 'Rejam Lembing'),
-(11, 'Tarik Tali');
+(11, 'Tarik Tali'),
+(12, '4x100m'),
+(13, '4x200m'),
+(14, '4x400m'),
+(15, '4x800m'),
+(16, 'rentas desa');
 
 -- --------------------------------------------------------
 
@@ -164,21 +167,32 @@ CREATE TABLE `presence` (
   `JudgeID` varchar(4) NOT NULL,
   `Score` int(11) NOT NULL,
   `Distance` varchar(50) NOT NULL,
-  `Time` varchar(50) NOT NULL,
-  `Category` varchar(10) NOT NULL
+  `Duration` varchar(50) NOT NULL,
+  `Category` varchar(10) NOT NULL,
+  `Ranking` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `presence`
 --
 
-INSERT INTO `presence` (`PresenceID`, `SportNumber`, `MatchID`, `JudgeID`, `Score`, `Distance`, `Time`, `Category`) VALUES
-('662b801921638', 'N002', 1, 'J07', 0, '', '', 'L15'),
-('662b80207d410', 'N003', 1, 'J08', 0, '', '', 'L18'),
-('662b80300a4a8', 'N008', 1, 'J08', 0, '', '', 'P18'),
-('662b8037e8978', 'N009', 1, 'J01', 0, '', '', 'P15'),
-('662b806b44391', 'N004', 1, 'J11', 0, '', '', 'L18'),
-('662b83119add9', 'N001', 1, 'J04', 0, '', '', 'L15');
+INSERT INTO `presence` (`PresenceID`, `SportNumber`, `MatchID`, `JudgeID`, `Score`, `Distance`, `Duration`, `Category`, `Ranking`) VALUES
+('6652d35e5bb4e', 'N001', 1, 'J06', 5, '20', '12', 'L18', 2),
+('6652d3cbeb9e9', 'Z003', 9, 'J06', 7, '20', '', 'L18', 1),
+('6652d3fa37e7e', 'N003', 16, 'J01', 41, '', '12', 'L18', 1),
+('6652d3fe5d35e', 'N004', 12, 'J04', 10, '', '20', 'L18', 1),
+('6652d40326e84', 'N008', 12, 'J08', 10, '', '20', 'L18', 1),
+('6652fc330a934', 'D005', 16, 'J04', 41, '', '56', 'L15', 1),
+('66530abb89c94', 'T002', 16, 'J002', 39, '', '23', 'P18', 2),
+('66530ac4944b5', 'N007', 16, 'J002', 41, '', '30', 'P18', 1),
+('66530d38d3b1b', 'D003', 1, 'J07', 7, '', '23', 'L15', 1),
+('66534ef738dbc', 'D001', 11, 'J002', 15, '', '', 'LELAKI', 1),
+('66534efaced3c', 'D002', 11, 'J002', 15, '', '', 'LELAKI', 1),
+('66534efeda4a3', 'D003', 11, 'J03', 15, '', '', 'LELAKI', 1),
+('66534f023ff60', 'D005', 11, 'J05', 15, '', '', 'LELAKI', 1),
+('66534f0e1ab0a', 'N006', 11, 'J08', 15, '', '', 'PEREMPUAN', 1),
+('66534f18691c0', 'N007', 11, 'J002', 15, '', '', 'PEREMPUAN', 1),
+('66534f9c22eac', 'N009', 11, 'J002', 15, '', '', 'PEREMPUAN', 1);
 
 -- --------------------------------------------------------
 
@@ -234,11 +248,13 @@ INSERT INTO `students` (`SportNumber`, `Name`, `ClassID`, `HouseID`, `Members`) 
 ('T002', 'ZAF', '7', '2', 'athletic'),
 ('T003', 'aimi', '4', '2', 'Members'),
 ('T005', 'mali', '3', '2', 'athletic'),
+('T006', 'bubu', '7', '2', 'athletic'),
+('T007', 'lukman', '2', '2', 'Members'),
 ('Z001', 'ain', '5', '4', 'MEMBER'),
 ('Z002', 'naf', '3', '4', 'MEMBER'),
 ('Z003', 'JARJIT', '5', '4', 'athletic'),
-('Z004', 'MEI SIN', '3', '4', 'athletic'),
-('Z008', 'nana', '4', '4', 'Members');
+('Z004', 'id', '5', '1', 'athletic'),
+('Z005', 'mail', '3', '4', 'athletic');
 
 --
 -- Indexes for dumped tables
@@ -306,7 +322,7 @@ ALTER TABLE `students`
 -- AUTO_INCREMENT for table `matches`
 --
 ALTER TABLE `matches`
-  MODIFY `MatchID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
+  MODIFY `MatchID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
 
 --
 -- Constraints for dumped tables
