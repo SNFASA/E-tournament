@@ -1,4 +1,5 @@
 <?php
+//original sample for the Judge insert Distance to the table presence 
 include 'connection.php';
 include 'menu_judge.php';
 $sql_check_all_zero = "SELECT * FROM presence WHERE Distance != 0";

@@ -22,10 +22,10 @@ if(isset($_GET['id'])) {
         }
     } else {
         // Handle case where presence ID is not valid
-        echo "Presence ID tidak valid.";
+        echo "Presence ID not valid.";
     }
 } else {
     // Handle case where presence ID is not provided
-    echo "Presence ID tidak diberikan.";
+    echo "Presence ID not found.";
 }
 ?>

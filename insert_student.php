@@ -31,13 +31,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $result = mysqli_query($connection, $sql);
 
             // Set message based on result
-            $message = ($result) ? "Berjaya tambah/kemaskini." : "Tidak berjaya tambah/kemaskini.";
+            $message = ($result) ? "Successfully add/update." : "No Successfully add/update.";
         }
     } else {
-        $message = "Tiada tindakan diberikan.";
+        $message = "No action given.";
     }
 } else {
-    $message = "Ralat: Permintaan tidak sah.";
+    $message = "Error: Invalid request.";
 }
 
 // Display the message using JavaScript

@@ -61,7 +61,7 @@ include 'menu_secretaries.php';
                         echo "</tr>";
                     }
                 } else {
-                    echo "<tr><td colspan='5'>Tiada data yang ditemui</td></tr>";
+                    echo "<tr><td colspan='5'>Data not Found</td></tr>";
                 }
                 ?>
             </tbody>

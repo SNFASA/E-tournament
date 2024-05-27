@@ -18,13 +18,13 @@ include('menu_secretaries.php');
                     <td>Jadual</td>
                     <td>
                         <select name="namatable">
-                            <option value="students">Pelajar</option>
-                            <option value="houses">Rumah sukan</option>
-                            <option value="class">Kelas</option>
-                            <option value="houseteachers">Rumah sukan guru</option>
-                            <option value="judges">Pengadil</option>
-                            <option value="matches">Acara sukan</option>
-                            <option value="presence">Penyertaan</option>
+                            <option value="students">Students</option>
+                            <option value="houses">Sports House</option>
+                            <option value="class">Class</option>
+                            <option value="houseteachers">Sport House for Teacher</option>
+                            <option value="judges">Judge</option>
+                            <option value="matches">Sporting events</option>
+                            <option value="presence">Participation</option>
                             <option value="secretaries">Secretaries</opt>
                         </select>
                     </td>

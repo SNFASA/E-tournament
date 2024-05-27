@@ -6,7 +6,7 @@ include('menu_secretaries.php');
     <link rel="stylesheet" href="menu.css">
     
 <div class="container">
-<div class="one">SELAMAT DATANG <br>E-TOURNAMENT</br></div>
+<div class="one">Welcome<br>E-TOURNAMENT</br></div>
 <div class="two"><img src="assets/home.png" alt=""></div>
 </div>
 

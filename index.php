@@ -7,8 +7,8 @@
             
              <div class="button-box">
                  <div id="btn"></div>
-                 <button type="button" class="login-btn" onclick="login()">Log In</button>
-                 <button type="button" class="login-btn" onclick="Signup()">Signup</button>
+                 <button type="button" class="login-btn" onclick="login()"> Sign In</button>
+                 <button type="button" class="login-btn" onclick="Signup()">Sign up</button>
              </div>
 
              <form id="login" class="input-group" action="login.php" method =post>

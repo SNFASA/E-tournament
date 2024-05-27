@@ -8,7 +8,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     if (empty($namajadual) || empty($namafail)) {
         // Validasi jika ada data yang kosong
-        echo "<script>alert('Nama tabel atau file tidak boleh kosong.'); window.history.back();</script>";
+        echo "<script>alert('Table or file name can't be empty.'); window.history.back();</script>";
         exit();
     }
 
@@ -49,14 +49,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 $sql = "INSERT INTO secretaries (SecretaryID, SecretaryName, Password) VALUES (?, ?, ?)";
                 break;
             default:
-                echo "<script>alert('Data table tidak wujud.'); window.history.back();</script>";
+                echo "<script>alert('Data in table not Found.'); window.history.back();</script>";
                 exit(); // Keluar dari skrip jika nama tabel tidak valid
         }
 
         $stmt = $connection->prepare($sql);
         if (!$stmt) {
             // Penanganan kesalahan jika gagal mempersiapkan pernyataan
-            echo "<script>alert('Gagal mempersiapkan pernyataan SQL.'); window.history.back();</script>";
+            echo "<script>alert('Failed to prepare SQL statement.'); window.history.back();</script>";
             exit();
         }
 
@@ -104,7 +104,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     fclose($fail);
 
     if ($Berjaya) {
-        echo "<script>alert('Berjaya import data.'); window.history.back();</script>";
+        echo "<script>alert('Successfully import data.'); window.history.back();</script>";
     } else {
         echo "Error: " . $Berjaya . "<br>" . $connection->error;
     }
