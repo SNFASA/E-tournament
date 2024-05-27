@@ -14,7 +14,7 @@
          include 'connection.php';
          include 'menu_teacher2.php';
     ?>
-    <h1>SENARAI OLAHRAGAWAN RUMAH SUKAN </h1>
+    <h1>LIST OF SPORTS HOUSE SPORTSMEN</h1>
     <div class="parent">
         <div class="div1"><h3>TOPEZ</h3></div>
         <div class="div2"><?php
@@ -31,8 +31,8 @@
             <thead>
                 <tr>
                 <th>SportNumber</th>
-                <th>Nama</th>
-                <th>Kelas</th>
+                <th>Name</th>
+                <th>Class</th>
                 <th>Members</th>
                 <th>Action</th> <!-- Add Action column for delete button -->
                 </tr>

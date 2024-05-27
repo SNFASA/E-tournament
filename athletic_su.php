@@ -14,7 +14,7 @@
 include 'connection.php';
 include 'menu_secretaries.php';
 ?>
-<h1>SENARAI OLAHRAGAWAN RUMAH SUKAN </h1>
+<h1>LIST OF SPORTS HOUSE SPORTSMEN</h1>
 <div class="parent">
     <div class="div2"><?php
         //untuk count data dalam table 
@@ -28,9 +28,9 @@ include 'menu_secretaries.php';
         <table>
             <thead>
                 <tr>
-                    <th>SportNumber</th>
-                    <th>Nama</th>
-                    <th>Kelas</th>
+                    <th>Sport Number</th>
+                    <th>Name</th>
+                    <th>Class</th>
                     <th>Members</th>
                     <th>Action</th> <!-- Add Action column for delete button -->
                 </tr>
