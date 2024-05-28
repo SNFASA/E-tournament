@@ -56,7 +56,7 @@ $result_select_scores = $connection->query($sql_select_scores);
             </div>
             <div class="form">
     <h3 class="panjang">Form Insert Duration</h3>
-    <form class="panjang " action="time_process.php" method="POST">
+    <form class="panjang " action="dupro.php" method="POST">
         <label for="nama">Participation:</label><br>
         <select name="id" id="id">
             <!-- Pengisian opsi dengan data dari database -->

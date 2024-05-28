@@ -86,7 +86,7 @@ $result_select_scores = $connection->query($sql_select_scores);
 
     <div class="popup-form" id="myForm">
     <h3 class="panjang">Form Insert Duration</h3>
-    <form class="panjang" action="dispro.php" method="POST">
+    <form class="panjang" action="dupro.php" method="POST">
         <input type="hidden" id="idToUpdate" name="id">
         <!-- Other form fields -->
         <label for="score">Distance:</label><br>
