@@ -1,5 +1,5 @@
 <?php
-include 'menu_judge.php';
+include 'menu_teacher4.php';
 
 function connectDB() {
     $host = "localhost";
@@ -27,10 +27,11 @@ function sortDistance($array) {
 
 function sortDuration($array) {
     usort($array, function($a, $b) {
-        return $b['Duration'] <=> $a['Duration'];  // Urutan menurun untuk Duration
+        return $a['Duration'] <=> $b['Duration'];  // Urutan naik untuk Duration
     });
     return $array;
 }
+
 
 function calculateScore($presenceID, $score, $ranking, $connection) {
     try {
@@ -91,7 +92,7 @@ try {
             // Sorting berdasarkan Duration untuk MatchID 1-4
             $stmt = $connection->prepare("UPDATE presence p1
                 JOIN (
-                    SELECT PresenceID, DENSE_RANK() OVER (ORDER BY Duration DESC) AS NewRank
+                    SELECT PresenceID, DENSE_RANK() OVER (ORDER BY Duration ASC) AS NewRank
                     FROM presence
                     WHERE MatchID = :matchID
                 ) AS ranked_data
