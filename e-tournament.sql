@@ -145,7 +145,7 @@ INSERT INTO `matches` (`MatchID`, `MatchName`) VALUES
 (6, 'Long jump'),
 (7, 'Triple jump'),
 (8, 'Throw discus'),
-(9, 'Event Bullet-Throwing'),
+(9, ' Bullet-Throwing'),
 (10, ' Jevelin'),
 (11, 'Tug of War'),
 (12, '4x100m'),
