@@ -38,6 +38,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 }
 
 // Display message and redirect back
-//echo "<script>alert('$message'); window.history.back();</script>";
-echo $message;
+echo "<script>alert('$message'); window.history.back();</script>";
+//echo $message;
 ?>
