@@ -20,14 +20,14 @@ $result_select_scores = $connection->query($sql_select_scores);
     <link rel="stylesheet" href="button.css">
 </head>
 <body>
-    <h1>Lari 100m</h1>
+    <h1>Event 100m</h1>
     <div class="container">
             <div class="table">
             <table border="1">
                 <tr>
-                    <th>Nama</th>
-                    <th>Nomor Sport</th>
-                    <th>Rumah Sukan</th>
+                    <th>Name</th>
+                    <th>SportNumber</th>
+                    <th>Sports House</th>
                     <th>Duration</th>
                     <th>Action</th>
                 </tr>
@@ -55,9 +55,9 @@ $result_select_scores = $connection->query($sql_select_scores);
             </table>
             </div>
             <div class="form">
-    <h3 class="panjang">Form Time</h3>
+    <h3 class="panjang">Form Insert Time</h3>
     <form class="panjang " action="time_process.php" method="POST">
-        <label for="nama">Nama Peserta:</label><br>
+        <label for="nama">Participation:</label><br>
         <select name="id" id="id">
             <!-- Pengisian opsi dengan data dari database -->
             <?php
@@ -85,7 +85,7 @@ $result_select_scores = $connection->query($sql_select_scores);
     </div>
 
     <div class="popup-form" id="myForm">
-    <h3 class="panjang">Form Time</h3>
+    <h3 class="panjang">Form Insert Time</h3>
     <form class="panjang" action="dupro.php" method="POST">
         <input type="hidden" id="idToUpdate" name="id">
         <!-- Other form fields -->

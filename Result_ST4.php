@@ -1,5 +1,5 @@
 <?php
-include 'menu_teacher4.php';
+include 'menu_judge.php';
 
 function connectDB() {
     $host = "localhost";
@@ -184,6 +184,7 @@ try {
             padding: 8px;
             text-align: left;
             border-bottom: 1px solid #ddd;
+            text-align: center;
         }
 
         /* CSS untuk ikon peringkat */
@@ -196,17 +197,17 @@ try {
 <body>
 
     
-<h1>KEDUDUKAN RUMAH SUKAN</h1>
+<h1>SPORTS HOUSE RANKING</h1>
 <div class="parent">
     <div class="div3">
         <table>
             <thead>
                 <tr>
-                    <th>Rumah Sukan</th>
+                    <th>Sports House</th>
                     <th><img src="assets/1st.png" alt="" style="width: 50px;"></th>
                     <th><img src="assets/2nd.png" alt="" style="width: 50px;"></th>
                     <th><img src="assets/3rd.png" alt="" style="width: 50px;"></th>
-                    <th>Jumlah Mata</th>
+                    <th>Total point</th>
                 </tr>
             </thead>
             <tbody>
@@ -256,28 +257,28 @@ try {
 </div>
 
 <center>
-    <h1>Senarai pemenang</h1>
+    <h1>List of winners</h1>
     <?php
     try {
         $stmt = $connection->query("SELECT * FROM presence");
         $presences = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
         $events = array(
-            1 => "Acara 100m",
-            2 => "Acara 200m",
-            3 => "Acara 400m",
-            4 => "Acara 800m",
-            5 => "Acara Lompat tinggi",
-            6 => "Acara Lompat Jauh",
-            7 => "Lompat Kijang",
-            8 => "Acara Lempar Cakera",
-            9 => "Acara Lontar Peluru",
-            10 => "Acara Rejam Lembing",
-            11 => "Acara Tarik Tali",
-            12 => "Acara 4x100m",
-            13 => "Acara 4x200m",
-            14 => "Acara 4x400m",
-            15 => "Acara 4x800m",
+            1 => "Event  100m",
+            2 => "Event  200m",
+            3 => "Event  400m",
+            4 => "Event  800m",
+            5 => "Event High jump",
+            6 => "Event   Long jump",
+            7 => "Event Triple jump",
+            8 => "Event Throw Discus",
+            9 => "Event  Bullet-Throwing",
+            10 => "Event   Jevelin",
+            11 => "Event  Tug of War",
+            12 => "Event  4x100m",
+            13 => "Event  4x200m",
+            14 => "Event  4x400m",
+            15 => "Event  4x800m",
         );
 
         foreach ($events as $matchID => $eventName) {
@@ -290,9 +291,9 @@ try {
                             <thead>
                                 <tr>
                                     <th>Ranking</th>
-                                    <th>Sport Number</th>
-                                    <th>Nama</th>
-                                    <th>Kategori</th>
+                                    <th>SportNumber</th>
+                                    <th>Name</th>
+                                    <th>Category</th>
                                 </tr>
                             </thead>
                             <tbody>

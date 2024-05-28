@@ -15,7 +15,7 @@ include('menu_secretaries.php');
         <form class="panjang" action="import.php" method="post" enctype="multipart/form-data" class="import">
             <table>
                 <tr>
-                    <td>Jadual</td>
+                    <td>Table</td>
                     <td>
                         <select name="namatable">
                             <option value="students">Students</option>
@@ -30,7 +30,7 @@ include('menu_secretaries.php');
                     </td>
                 </tr>
                 <tr>
-                    <td>Nama Fail</td>
+                    <td>Fail Name</td>
                     <td><input type="file" name="namafail" accept=".xlsx, .xls , .CSV"></td>
             </table>
             <button class="import" type="submit">Import</button>

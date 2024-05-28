@@ -28,7 +28,7 @@ include 'menu_secretaries.php';
         <table>
             <thead>
                 <tr>
-                    <th>Sport Number</th>
+                    <th>SportNumber</th>
                     <th>Name</th>
                     <th>Class</th>
                     <th>Members</th>

@@ -141,18 +141,18 @@ INSERT INTO `matches` (`MatchID`, `MatchName`) VALUES
 (2, '200m'),
 (3, '400m'),
 (4, '800m'),
-(5, 'Lompat Tinggi'),
-(6, 'Lompat Jauh'),
-(7, 'Jompat kijang'),
-(8, 'Lempar Cakera'),
-(9, 'Lontar Peluru'),
-(10, 'Rejam Lembing'),
-(11, 'Tarik Tali'),
+(5, 'High jump'),
+(6, 'Long jump'),
+(7, 'Triple jump'),
+(8, 'Throw discus'),
+(9, 'Event Bullet-Throwing'),
+(10, ' Jevelin'),
+(11, 'Tug of War'),
 (12, '4x100m'),
 (13, '4x200m'),
 (14, '4x400m'),
 (15, '4x800m'),
-(16, 'rentas desa');
+(16, 'Long Run');
 
 -- --------------------------------------------------------
 

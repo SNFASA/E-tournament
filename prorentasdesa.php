@@ -26,15 +26,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $message = "Error: " . mysqli_error($connection);
         } else {
             // Query executed successfully
-            $message = "Berjaya tambah/kemaskini.";
+            $message = "Successfully add/update.";
         }
     } else {
         // Action parameter is not set or not insert action
-        $message = "Tiada tindakan diberikan atau tindakan bukanlah masukkan.";
+        $message = "No action given or action is not enter.";
     }
 } else {
     // Invalid request method
-    $message = "Metode permintaan tidak valid.";
+    $message = "Invalid request method.";
 }
 
 // Display message and redirect back

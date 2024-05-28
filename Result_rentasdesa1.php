@@ -174,6 +174,7 @@ try {
             padding: 8px;
             text-align: left;
             border-bottom: 1px solid #ddd;
+            text-align: center;
         }
 
         /* CSS untuk ikon peringkat */
@@ -186,17 +187,17 @@ try {
 <body>
 
     
-<h1>KEDUDUKAN RUMAH SUKAN</h1>
+<h1>SPORTS HOUSE RANKING</h1>
 <div class="parent">
     <div class="div3">
         <table>
             <thead>
                 <tr>
-                    <th>Rumah Sukan</th>
+                    <th>Sports House</th>
                     <th><img src="assets/1st.png" alt="" style="width: 50px;"></th>
                     <th><img src="assets/2nd.png" alt="" style="width: 50px;"></th>
                     <th><img src="assets/3rd.png" alt="" style="width: 50px;"></th>
-                    <th>Jumlah Mata</th>
+                    <th>Total point</th>
                 </tr>
             </thead>
             <tbody>
@@ -248,7 +249,7 @@ try {
 
 
 <center>
-    <h1>Senarai pemenang</h1>
+    <h1>List of winners</h1>
     <?php
   try {
       $stmt = $connection->query("SELECT * FROM presence");
@@ -266,9 +267,9 @@ try {
                           <thead>
                               <tr>
                                   <th>Ranking</th>
-                                  <th>Sport Number</th>
-                                  <th>Nama</th>
-                                  <th>Kategori</th>
+                                  <th>SportNumber</th>
+                                  <th>Name</th>
+                                  <th>Category</th>
                               </tr>
                           </thead>
                           <tbody>

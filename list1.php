@@ -69,7 +69,7 @@
          include 'connection.php';
          include 'menu_teacher1.php';
     ?>
-    <h1>SENARAI PELAJAR RUMAH SUKAN</h1>
+    <h1>List Students</h1>
     <div class="parent">
         <div class="div1"><h3>NILAM</h3></div>
         <div class="div2"><?php
@@ -86,8 +86,8 @@
             <thead>
                 <tr>
                 <th>SportNumber</th>
-                <th>Nama</th>
-                <th>Kelas</th>
+                <th>Name</th>
+                <th>Class</th>
                 <th>Members</th>
                 <th>Action</th> <!-- Add Action column for delete button -->
                 </tr>
@@ -120,7 +120,7 @@
                     echo "</tr>";
                 }
             } else {
-                echo "<tr><td colspan='5'>Tiada data yang ditemui</td></tr>";
+                echo "<tr><td colspan='5'>Data not found</td></tr>";
             }
             ?>
             </tbody>
@@ -198,9 +198,9 @@
                         </td>
                     </tr>
                 </table>
-                <button class="tambah" type="submit" name="insert"><?php echo ($action == 'update') ? 'KEMASKINI' : 'TAMBAH'; ?></button>
+                <button class="tambah" type="submit" name="insert"><?php echo ($action == 'update') ? 'Update' : 'Insert'; ?></button>
                 <?php if ($action == 'update') : ?>
-                    <button class="kemaskini" type="submit" name="update">UPDATE</button>
+                    <button class="kemaskini" type="submit" name="update">Submit</button>
                 <?php endif; ?>
         </form>
         <!-- Button to close the popup form -->

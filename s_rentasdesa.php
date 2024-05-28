@@ -17,14 +17,14 @@ $result_select_scores = $connection->query($sql_select_scores);
     <link rel="stylesheet" href="button.css">
 </head>
 <body>
-    <h1>Acara merentas desa</h1>
+    <h1>Event Long run</h1>
     <div class="container">
         <div class="table">
             <table border="1">
                 <tr>
-                    <th>Nama</th>
-                    <th>Nomor Sport</th>
-                    <th>Rumah Sukan</th>
+                    <th>Name</th>
+                    <th>SportNumber</th>
+                    <th>Sports House</th>
                     <th>Duration</th>
                     <th>Action</th>
                 </tr>
@@ -49,13 +49,13 @@ $result_select_scores = $connection->query($sql_select_scores);
                 <?php 
                     }
                 } else {
-                    echo "<tr><td colspan='5'>Tiada data yang ditemui</td></tr>";
+                    echo "<tr><td colspan='5'>Data not found</td></tr>";
                 }
                 ?>
             </table>
         </div>
         <div class="form">
-            <h3 class="panjang">Form Time</h3>
+            <h3 class="panjang">Form insert Duration</h3>
             <form class="panjang " action="prorentasdesa.php" method="POST">
                 <input type="hidden" name="action" value="insert">
                 <input type="hidden" id="MatchID" name="MatchID" value="16">
@@ -96,7 +96,7 @@ $result_select_scores = $connection->query($sql_select_scores);
     </div>
 
     <div class="popup-form" id="myForm">
-        <h3 class="panjang">Form Time</h3>
+        <h3 class="panjang">Form insert Duration</h3>
         <form class="panjang" action="dupro.php" method="POST">
         <input type="hidden" id="idToUpdate" name="id">
         <!-- Other form fields -->

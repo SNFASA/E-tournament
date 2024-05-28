@@ -21,7 +21,7 @@ $sql = "INSERT INTO presence (PresenceID, SportNumber, MatchID, JudgeID, Categor
 $result = mysqli_query($connection, $sql);
 
 if ($result) {
-    echo "<script>alert('Berjaya Tambah'); window.history.back();</script>";
+    echo "<script>alert('Successfully Addh'); window.history.back();</script>";
 } else {
     echo "Error: " . $sql . "<br>" . mysqli_error($connection);
 }

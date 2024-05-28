@@ -18,18 +18,18 @@
             // Periksa apakah query berhasil dijalankan
             if ($result) {
                 // Jika berhasil, tampilkan pesan sukses
-                echo "<script>alert('Berjaya signup')</script>";
+                echo "<script>alert('Successful signup')</script>";
             } else {
                 // Jika gagal, tampilkan pesan error
                 echo "Error: " . $sql . "<br>" . mysqli_error($connection);
             }
         } else {
             // Jika HouseID bukan angka, tampilkan pesan error
-            echo "HouseID harus berupa angka.";
+            echo "HouseID must be a number.";
         }
     } else {
         // Jika tidak semua input tersedia, tampilkan pesan error
-        echo "Semua input harus diisi.";
+        echo "All inputs must be filled in.";
     }
     
     // Redirect kembali ke halaman awal setelah proses selesai

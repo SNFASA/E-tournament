@@ -73,7 +73,7 @@
     // Fetch data from database
     $sql = "SELECT * FROM judges"; // Corrected SQL query
     $result = mysqli_query($connection, $sql);
-        echo "<h1>SENARAI PENGADIL RUMAH SUKAN</h1>";
+        echo "<h1>List Judges</h1>";
     // Display fetched data in a table
     if (mysqli_num_rows($result) > 0) {
 
@@ -82,8 +82,8 @@
         echo "<table>";
         echo "<thead>";
         echo "<tr>";
-        echo "<th>Juri ID</th>";
-        echo "<th>Nama</th>";
+        echo "<th>Judge ID</th>";
+        echo "<th>Name</th>";
         echo "<th>Password</th>";
         echo "<th>Action</th>";
         echo "</tr>";
@@ -102,7 +102,7 @@
         echo "</div>"; // Closing div for div3
         echo "</div>";
     } else {
-        echo "Tiada data yang ditemui";
+        echo "Data not found";
     }
 ?>
 
@@ -123,7 +123,7 @@
                     <td><input type="text" name="Password" placeholder="Password" pattern="[A-Z0-9]{4}" required></td>
                 </tr>
             </table>
-            <button type="submit" class="btn tambah">TAMBAH</button>
+            <button type="submit" class="btn tambah">Insert</button>
            
         </form>
         <button type="button" class="btn cancel" onclick="closeForm()">Cancel</button>

@@ -15,14 +15,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         if ($connection->query($sql_update_presence) === TRUE) {
             // Jika update berhasil, kembalikan respons yang sesuai
-            echo "Data berhasil diperbarui.";
+            echo "The data was updated.";
         } else {
             // Jika terjadi kesalahan, kembalikan pesan kesalahan
             echo "Error: " . $sql_update_presence . "<br>" . $connection->error;
         }
     } else {
         // Jika data tidak lengkap, kembalikan pesan kesalahan
-        echo "Data yang diperlukan tidak lengkap.";
+        echo "The required data is incomplete.";
     }
 } else {
     // Jika metode request bukan POST, kembalikan pesan kesalahan

@@ -12,16 +12,16 @@ $nama = $_SESSION['nama'];
         <ul>
             <li><a href="home_teacher2.php">Home</a></li>
             <li>
-                <a href="#">Rumah Sukan
+                <a href="#">Annual sports
                     <i class="fas fa-caret-down"></i>
                 </a>
                     <ul>
-                         <li><a href="athletic2.php">Olahragawan</a></li>
-                         <li><a href="list2.php">Peserta Rumah Sukan</a></li>
+                         <li><a href="athletic2.php">Athletics</a></li>
+                         <li><a href="list2.php">Sports House Participants</a></li>
                     </ul>
             </li>
                 <li>
-                    <a href="#">Sukan Tahunan
+                    <a href="#">Annual sports
                     <i class="fas fa-caret-down"></i>
                     </a>
                     <ul>
@@ -33,29 +33,29 @@ $nama = $_SESSION['nama'];
                         <li><a href="ST_4x200m_2.php">4x200m</a></li>
                         <li><a href="ST_4x400m_2.php">4x400m</a></li>
                         <li><a href="ST_4x800m_2.php">4x800m</a></li>
-                         <li><a href="ST_lontorpeluru_2.php">Lontar peluru</a></li>
-                         <li><a  href="#">Lain<i class="fas fa-caret-right"></i>
+                         <li><a href="ST_lontorpeluru_2.php">Bullet-Throwing</a></li>
+                         <li><a  href="#">Other<i class="fas fa-caret-right"></i>
                          </a>
                          <ul>
-                             <li><a href="ST_lemparcakera_2.php">Lempar cakera</a></li>
-                             <li><a href="ST_rejamlembing_2.php">Rejam lembing</a></li>
-                             <li><a href="ST_lompatjauh_2.php">Lompat jauh</a></li>
-                             <li><a href="ST_lompattinggi_2.php">Lompat tinggi</a></li>
-                             <li><a href="ST_lompatkijang_2.php">Lompat kijang</a></li>
-                             <li><a href="ST_tariktali_2.php">Tarik tali</a></li>
+                             <li><a href="ST_lemparcakera_2.php"> Throw Discus</a></li>
+                             <li><a href="ST_rejamlembing_2.php">Javelin</a></li>
+                             <li><a href="ST_lompatjauh_2.php"> Long jump</a></li>
+                             <li><a href="ST_lompattinggi_2.php">High jump</a></li>
+                             <li><a href="ST_lompatkijang_2.php">Triple jump</a></li>
+                             <li><a href="ST_tariktali_2.php">Tug of War</a></li>
                          </ul>
                     </ul>
                 </li>
                 <li>
-                    <a href="#">Kedudukan
+                    <a href="#">Result
                     <i class="fas fa-caret-down"></i>
                     </a>
                     <ul>
-                         <li><a href="Result_ST2.php">Sukan Tahuan</a></li>
-                         <li><a href="Result_rentasdesa2.php">Merentas Desa</a></li>
+                         <li><a href="Result_ST2.php">Annual sports</a></li>
+                         <li><a href="Result_rentasdesa2.php">Long run</a></li>
                     </ul>
                 </li>
-                 <li><a href="index.php">Logout</a></li>
+                 <li><a href="index.php">Sign out</a></li>
                  <li><a  class="active"><?php echo $nama ; ?></a></li>
      
         </ul>

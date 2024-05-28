@@ -1,4 +1,5 @@
 <?php
+///sample
 include 'connection.php';
 include 'menu_judge.php';
 $sql_check_all_zero = "SELECT * FROM presence WHERE Duration != 0";

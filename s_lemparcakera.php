@@ -20,14 +20,14 @@ $result_select_scores = $connection->query($sql_select_scores);
     <link rel="stylesheet" href="button.css">
 </head>
 <body>
-    <h1>Lempar Cekera</h1>
+    <h1>Event Throw Discus</h1>
     <div class="container">
             <div class="table">
             <table border="1">
                 <tr>
-                    <th>Nama</th>
-                    <th>Nomor Sport</th>
-                    <th>Rumah Sukan</th>
+                    <th>Name</th>
+                    <th>SportNumber</th>
+                    <th>Sports House</th>
                     <th>Distance</th>
                     <th>Action</th>
                 </tr>
@@ -49,16 +49,16 @@ $result_select_scores = $connection->query($sql_select_scores);
                 <?php 
                 }
                     } else {
-                         echo "<tr><td colspan='5'>Tiada data yang ditemui</td></tr>";
+                         echo "<tr><td colspan='5'>Data not found</td></tr>";
                     }
                  ?>
 
             </table>
             </div>
             <div class="form">
-    <h3 class="panjang">Form  Distance</h3>
+    <h3 class="panjang">Form Insert Distance</h3>
     <form class="panjang " action="dispro.php" method="POST">
-        <label for="nama">Nama Peserta:</label><br>
+        <label for="nama">Participation:</label><br>
         <select name="id" id="id">
             <!-- Pengisian opsi dengan data dari database -->
             <?php
@@ -72,7 +72,7 @@ $result_select_scores = $connection->query($sql_select_scores);
                     echo "<option value='" . $row['id'] . "'>" . $row['nama'] . "</option>";
                 }
             } else {
-                echo "<option value=''>Tidak ada peserta dengan skor kosong</option>";
+                echo "<option value=''>No Participation with Score 0.</option>";
             }
             ?>
         </select><br>
@@ -86,7 +86,7 @@ $result_select_scores = $connection->query($sql_select_scores);
     </div>
 
     <div class="popup-form" id="myForm">
-    <h3 class="panjang">Form Distance</h3>
+    <h3 class="panjang">Form Insert Distance</h3>
     <form class="panjang" action="dispro.php" method="POST">
         <input type="hidden" id="idToUpdate" name="id">
         <!-- Other form fields -->

@@ -52,11 +52,11 @@ if(isset($_POST['submit'])) {
                     }
                 }
             } else {
-                echo "Tidak ada data PresenceID yang sesuai dengan SportNumber dan Category yang diberikan.";
+                echo "There is no PresenceID data corresponding to the given SportNumber and Category.";
             }
         }
     } else {
-        echo "SportNumber tidak ditemukan.";
+        echo "SportNumber not found.";
     }
     header("Location: {$_SERVER['HTTP_REFERER']}");
     exit();

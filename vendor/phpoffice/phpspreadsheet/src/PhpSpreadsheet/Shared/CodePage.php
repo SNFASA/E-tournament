@@ -48,7 +48,7 @@ class CodePage
         10001 => 'CP932', //    Macintosh Japanese
         10002 => 'CP950', //    Macintosh Chinese Traditional
         10003 => 'CP1361', //    Macintosh Korean
-        10004 => 'MACARABIC', //    Apple Arabic
+        10004 => 'MBIC', //    Apple Arabic
         10005 => 'MACHEBREW', //    Apple Hebrew
         10006 => 'MACGREEK', //    Macintosh Greek
         10007 => 'MACCYRILLIC', //    Macintosh Cyrillic

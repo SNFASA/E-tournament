@@ -77,7 +77,7 @@
          include 'menu_teacher1.php';
     ?>
     <div class="kandungan">
-        <h3 class="panjang">Tambah Pelajar</h3>
+        <h3 class="panjang">Add student</h3>
         <form class="panjang" action="matches2.php" method="POST">
             <input type="hidden" name="MatchID" value="9">
             <table>
@@ -115,7 +115,7 @@
             <button type="submit">Submit</button>
         </form>
     <center>
-        <H1>ACARA LONTAR PELURU</H1>
+        <H1>Event  Bullet-Throwing</H1>
         <div class="accordion">
             <div class="accordion-item">
              <div class="accordion-header">Category L18<i class="fas fa-chevron-down accordion-toggle-icon"></i></div>

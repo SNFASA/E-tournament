@@ -20,14 +20,14 @@ $result_select_scores = $connection->query($sql_select_scores);
     <link rel="stylesheet" href="button.css">
 </head>
 <body>
-    <h1>Acara Tarik Tali</h1>
+    <h1>Event Tug of War</h1>
     <div class="container">
         <div class="table">
             <table border="1">
                 <tr>
-                    <th>Nama</th>
-                    <th>Nomor Sport</th>
-                    <th>Rumah Sukan</th>
+                    <th>Name</th>
+                    <th>SportNumber</th>
+                    <th>Sport House</th>
                     <th>Ranking</th>
                     <th>Action</th>
                 </tr>
@@ -50,15 +50,15 @@ $result_select_scores = $connection->query($sql_select_scores);
                 <?php 
                     }
                 } else {
-                    echo "<tr><td colspan='5'>Tiada data yang ditemui</td></tr>";
+                    echo "<tr><td colspan='5'>Data not found.</td></tr>";
                 }
                  ?>
             </table>
         </div>
         <div class="form">
-            <h3 class="panjang">Form  Ranking</h3>
+            <h3 class="panjang">Form Insert Ranking</h3>
             <form class="panjang " action="protali.php" method="POST">
-                <label for="nama">Rumah Sukan:</label><br>
+                <label for="nama">Sports House:</label><br>
                 <select name="HouseID" id="HouseID"> <!-- Mengubah id menjadi HouseID -->
                     <!-- Pengisian opsi dengan data dari database -->
                     <?php
@@ -72,22 +72,22 @@ $result_select_scores = $connection->query($sql_select_scores);
                             echo "<option value='" . $row['HouseID'] . "'>" . $row['HouseName'] . "</option>";
                         }
                     } else {
-                        echo "<option value=''>Tidak ada rumah sukan yang tersedia</option>";
+                        echo "<option value=''>Data not found</option>";
                     }
                     ?>
                 </select><br>
                 
-                <label for="Category">Kategori:</label><br>
+                <label for="Category">Category:</label><br>
                 <select name="Category" id="Category">
-                    <option value="LELAKI">LELAKI</option>
-                    <option value="PEREMPUAN">PEREMPUAN</option>
+                    <option value="LELAKI">MAN</option>
+                    <option value="PEREMPUAN">Woman</option>
                 </select><br>
                 <label for="Ranking">Ranking:</label><br> <!-- Mengubah id menjadi Ranking -->
                 <select name="Ranking" id="Ranking">
-                    <option value="1">Johan</option>
-                    <option value="2">Naib Johan</option>
-                    <option value="3">Ketiga</option>
-                    <option value="4">Keempat</option>
+                    <option value="1">Champion</option>
+                    <option value="2">runner-up</option>
+                    <option value="3">Third </option>
+                    <option value="4">Fourth</option>
                 </select><br>
                 <button type="submit" name="submit" value="Submit">Submit</button>
             </form>
@@ -96,16 +96,16 @@ $result_select_scores = $connection->query($sql_select_scores);
 
     <!-- Perbaiki popup form -->
     <div class="popup-form" id="myForm">
-        <h3 class="panjang">Form Ranking</h3>
+        <h3 class="panjang">Form Insert Ranking</h3>
         <form class="panjang" action="update_tali.php" method="POST">
         <input type="hidden" id="idToUpdateMain" name="idToUpdate">
             <!-- Other form fields -->
             <label for="Ranking">Ranking:</label><br> <!-- Mengubah id menjadi Ranking -->
             <select name="Ranking" id="Ranking">
-                <option value="1">Johan</option>
-                <option value="2">Naib Johan</option>
-                <option value="3">Ketiga</option>
-                <option value="4">Keempat</option>
+                <option value="1">Champion</option>
+                <option value="2">runner-up</option>
+                <option value="3">Third </option>
+                <option value="4">Fourth</option>
             </select><br>
             <button type="submit" name="submit" value="Submit">Submit</button>
         </form>

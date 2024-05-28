@@ -8,7 +8,7 @@
             // Sambungkan ke database
             include 'connection.php';
 
-            // Query untuk memilih peserta dengan durasi 0 untuk acara MatchID 12-15
+            // Query untuk memilih peserta dengan durasi 0 untuk Event  MatchID 12-15
             $sql_select_peserta = "SELECT students.Name AS nama, presence.PresenceID AS id 
                                    FROM presence 
                                    JOIN students ON presence.SportNumber = students.SportNumber 
