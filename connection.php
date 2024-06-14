@@ -12,4 +12,5 @@ $connenction = new mysqli($host, $username, $password, $dbname, $port);
 if ($connection->connect_error) {
     die("Sambungan gagal: " . $connection->connect_error);
 }
+echo "connected!";
 ?>
