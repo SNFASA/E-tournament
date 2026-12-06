@@ -1,16 +1,13 @@
-<?php 
-$host = "e-tournament.mysql.database.azure.com";
-$username = "syednabil";
-$password = "Neil@nabil15";
-$dbname = "e-tournament";
-$port = 3306;
+<?php
+$host     = getenv('DB_HOST');
+$username = getenv('DB_USER');
+$password = getenv('DB_PASSWORD');
+$dbname   = getenv('DB_NAME');
+$port     = (int)(getenv('DB_PORT') ?: 3306);
 
-// Buat sambungan
-$connenction = new mysqli($host, $username, $password, $dbname, $port);
+$conn = mysqli_connect($host, $username, $password, $dbname, $port);
 
-// Periksa sambungan
-if ($connection->connect_error) {
-    die("Sambungan gagal: " . $connection->connect_error);
+if (!$conn) {
+    die("Connection failed: " . mysqli_connect_error());
 }
-//echo "connected!";
 ?>
